@@ -1,0 +1,82 @@
+[
+    {
+        "id": 1,
+        "name": "PM-KISAN",
+        "category": "Farmer",
+        "description": "Financial assistance for eligible landholding farmer families.",
+        "benefits": "Rs. 6000 per year in three instalments for eligible families.",
+        "eligibility": [
+            "Landholding farmer family",
+            "Must satisfy official exclusion rules",
+            "Land records and other eligibility conditions must be verified"
+        ],
+        "documents": [
+            "Check Aadhaar and e-KYC requirements",
+            "Check land ownership records",
+            "Check bank account requirements"
+        ],
+        "official_url": "https://pmkisan.gov.in/",
+        "date_checked": "2026-12-10"
+    },
+    {
+        "id": 2,
+        "name": "PM Fasal Bima Yojana",
+        "category": "Farmer",
+        "description": "Crop insurance against specified agricultural risks.",
+        "benefits": "Insurance protection against covered crop losses.",
+        "eligibility": [
+            "Farmer cultivating an eligible crop",
+            "Crop and area must be covered under the applicable notification",
+            "Season-specific conditions must be checked"
+        ],
+        "documents": [
+            "Check land or cultivation records",
+            "Check crop details",
+            "Check current application requirements"
+        ],
+        "official_url": "https://pmfby.gov.in/",
+        "date_checked": "2026-12-10"
+    },
+    {
+        "id": 3,
+        "name": "Rajarshi Chhatrapati Shahu Maharaj Shikshan Shulkh Shishyavrutti Yojna",
+        "category": "Student",
+        "description": "Education fee assistance for eligible EBC and EWS technical and professional course students in Maharashtra.",
+        "benefits": "Tuition and examination fee assistance according to scheme rules.",
+        "eligibility": [
+            "Maharashtra domicile",
+            "Eligible technical or professional course",
+            "Admission through CAP",
+            "Annual family income not more than Rs. 8 lakh",
+            "Other official scholarship conditions apply"
+        ],
+        "documents": [
+            "Domicile certificate",
+            "Income certificate",
+            "Previous marksheets",
+            "CAP admission documents"
+        ],
+        "official_url": "https://mahadbt.maharashtra.gov.in/SchemeData/SchemeData?str=E9DDFA703C38E51A7F4D327BDEB7125DE0BA4AE1C51180C272281017EBEF6F7C",
+        "application_url": "https://mahadbt2.maharashtra.gov.in/",
+        "date_checked": "2026-12-10"
+    },
+    {
+        "id": 4,
+        "name": "Indira Gandhi National Old Age Pension Scheme",
+        "category": "Senior Citizen",
+        "description": "Monthly pension assistance for eligible elderly citizens.",
+        "benefits": "Monthly financial assistance according to government rules.",
+        "eligibility": [
+            "Maharashtra department lists age 65 years and above",
+            "Applicant must be on the BPL list",
+            "Confirm applicable pension rules with the local authority"
+        ],
+        "documents": [
+            "Check age proof requirements",
+            "Check BPL eligibility records",
+            "Confirm documents with the Tehsildar office"
+        ],
+        "official_url": "https://sjsa.maharashtra.gov.in/en/scheme/indira-gandhi-national-old-age-pension-scheme/",
+        "date_checked": "2026-12-10"
+    }
+]
