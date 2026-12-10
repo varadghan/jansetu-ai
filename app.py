@@ -2,11 +2,11 @@ import streamlit as st
 
 from src.matcher import load_schemes, recommend_schemes
 from src.search import search_schemes
-from src.eligibility import check_eligibility
-from src.ai_helper import ask_ai
+from src.translations import translate
+from src.chatbot import chat_with_ai, get_suggested_questions
 
 
-# Page Configuration
+# PAGE CONFIGURATION
 
 st.set_page_config(
     page_title="JanSetu AI",
@@ -15,54 +15,103 @@ st.set_page_config(
 )
 
 
-# Website Header
-
-st.title("🇮🇳 JanSetu AI")
-
-st.write(
-    "Connecting every citizen to their rights and opportunities."
-)
-
-st.caption(
-    "Independent hackathon prototype — "
-    "Not an official government application."
-)
-
-st.divider()
-
-
-# Sidebar
+# SIDEBAR
 
 with st.sidebar:
 
-    st.header("JanSetu AI")
+    st.title("🇮🇳 JanSetu AI")
 
     language = st.selectbox(
-        "Choose Language",
-        ["English", "Hindi", "Marathi"]
+        "Language / भाषा",
+        ["English", "Hindi", "Marathi"],
+        format_func=lambda x: {
+            "English": "English",
+            "Hindi": "हिन्दी",
+            "Marathi": "मराठी"
+        }[x],
+        key="selected_language"
     )
 
+
+# TRANSLATION FUNCTIONS
+
+def t(key):
+    return translate(key, language)
+
+
+def local(en, hi, mr):
+    return {
+        "English": en,
+        "Hindi": hi,
+        "Marathi": mr
+    }[language]
+
+
+category_keys = {
+    "Student": "student",
+    "Farmer": "farmer",
+    "Senior Citizen": "senior",
+    "Street Vendor": "vendor",
+    "Artisan": "artisan",
+    "Other": "other"
+}
+
+
+def category_label(category):
+
+    if category in category_keys:
+        return t(category_keys[category])
+
+    extra = {
+        "Women": local("Women", "महिलाएँ", "महिला"),
+        "Pension": local("Pension", "पेंशन", "निवृत्तीवेतन"),
+        "Housing": local("Housing", "आवास", "घरकुल"),
+        "Insurance": local("Insurance", "बीमा", "विमा")
+    }
+
+    return extra.get(category, category)
+
+
+# NAVIGATION
+
+with st.sidebar:
+
     page = st.radio(
-        "Navigation",
-        [
-            "Home",
-            "Find My Schemes",
-            "Search Schemes",
-            "AI Assistant"
-        ]
+        t("navigation"),
+        ["home", "find", "search", "assistant"],
+        format_func=t,
+        key="navigation_page"
     )
 
     st.divider()
 
     st.metric(
-        "Available Government Schemes",
+        t("total"),
         len(load_schemes())
     )
 
     st.caption("Maharashtra Pilot Project")
 
 
-# Display Scheme Function
+# MAIN HEADER
+
+st.title("🇮🇳 JanSetu AI")
+
+st.write(t("tagline"))
+
+st.caption(t("disclaimer"))
+
+st.divider()
+
+
+# CONVERSATION MEMORY
+
+if "chat_histories" not in st.session_state:
+
+    st.session_state.chat_histories = {}
+
+
+# DISPLAY SCHEME FUNCTION
 
 def display_scheme(scheme, prefix):
 
@@ -70,20 +119,27 @@ def display_scheme(scheme, prefix):
 
         st.subheader(scheme["name"])
 
-        st.caption(scheme["category"])
+        st.caption(
+            category_label(scheme["category"])
+        )
 
         st.write(scheme["description"])
 
-        st.markdown("**Benefits**")
+        st.markdown(
+            "**" + t("benefits") + "**"
+        )
 
         st.write(scheme["benefits"])
 
         st.caption(
-            "Preliminary scheme information. "
-            "Verify current rules on the official website."
+            local(
+                "Preliminary information. Verify official rules.",
+                "प्रारंभिक जानकारी। आधिकारिक नियमों की पुष्टि करें।",
+                "प्राथमिक माहिती. अधिकृत नियमांची खात्री करा."
+            )
         )
 
-        # Eligibility Results
+        # ELIGIBILITY RESULTS
 
         if "eligibility_result" in scheme:
 
@@ -91,23 +147,17 @@ def display_scheme(scheme, prefix):
 
             if result["failed"]:
 
-                st.warning(
-                    "Does not match selected conditions"
-                )
+                st.warning(t("not_match"))
 
             elif result["passed"]:
 
-                st.success(
-                    "Potentially eligible"
-                )
+                st.success(t("potential"))
 
             else:
 
-                st.info(
-                    "More information required"
-                )
+                st.info(t("more_info"))
 
-            with st.expander("Why this recommendation?"):
+            with st.expander(t("why")):
 
                 for condition in result["passed"]:
 
@@ -121,17 +171,17 @@ def display_scheme(scheme, prefix):
 
                     st.write("⚠️ " + condition)
 
-        # Eligibility Information
+        # ELIGIBILITY REQUIREMENTS
 
-        with st.expander("View Eligibility Requirements"):
+        with st.expander(t("eligibility")):
 
             for condition in scheme["eligibility"]:
 
                 st.write("• " + condition)
 
-        # Interactive Document Checklist
+        # DOCUMENT CHECKLIST
 
-        with st.expander("Document Checklist"):
+        with st.expander(t("documents")):
 
             completed = 0
 
@@ -145,7 +195,6 @@ def display_scheme(scheme, prefix):
                 )
 
                 if checked:
-
                     completed += 1
 
             total = len(documents)
@@ -155,110 +204,155 @@ def display_scheme(scheme, prefix):
                 st.progress(completed / total)
 
             st.write(
-                f"{completed} of {total} checklist items completed"
+                local(
+                    f"{completed} of {total} completed",
+                    f"{total} में से {completed} पूरे",
+                    f"{total} पैकी {completed} पूर्ण"
+                )
             )
 
             st.caption(
-                "Checklist completion does not confirm "
-                "application readiness or eligibility."
+                local(
+                    "Checklist completion does not confirm eligibility.",
+                    "सूची पूरी होने से पात्रता की पुष्टि नहीं होती।",
+                    "यादी पूर्ण झाली म्हणजे पात्रता निश्चित होत नाही."
+                )
             )
 
-        # Official Website
+        # OFFICIAL WEBSITE
 
         st.link_button(
-            "Official Government Information",
+            t("official"),
             scheme["official_url"]
         )
 
         if "application_url" in scheme:
 
             st.link_button(
-                "Application Portal",
+                local(
+                    "Application Portal",
+                    "आवेदन पोर्टल",
+                    "अर्ज पोर्टल"
+                ),
                 scheme["application_url"]
             )
 
 
 # HOME PAGE
 
-if page == "Home":
+if page == "home":
 
-    st.header("Welcome to JanSetu AI")
-
-    st.write(
-        "Discover government schemes, understand their "
-        "benefits and get AI-powered explanations."
-    )
+    st.header(t("welcome"))
 
     col1, col2, col3 = st.columns(3)
 
     with col1:
 
         st.metric(
-            "Government Schemes",
+            t("total"),
             len(load_schemes())
         )
 
     with col2:
 
-        st.metric("AI Languages", 3)
+        st.metric(
+            local("Languages", "भाषाएँ", "भाषा"),
+            3
+        )
 
     with col3:
 
-        st.metric("Pilot State", "Maharashtra")
+        st.metric(
+            local("Pilot State", "राज्य", "राज्य"),
+            local("Maharashtra", "महाराष्ट्र", "महाराष्ट्र")
+        )
 
     st.divider()
 
-    st.subheader("How JanSetu AI Works")
+    st.subheader(
+        local(
+            "How JanSetu AI Works",
+            "जनसेतु एआई कैसे काम करता है",
+            "जनसेतु एआय कसे काम करते"
+        )
+    )
 
-    st.info("Step 1: Enter your citizen profile.")
+    st.info(
+        local(
+            "Step 1: Enter your citizen profile.",
+            "चरण 1: अपनी जानकारी दर्ज करें।",
+            "पायरी 1: आपली माहिती भरा."
+        )
+    )
 
-    st.info("Step 2: Discover relevant government schemes.")
+    st.info(
+        local(
+            "Step 2: Discover relevant schemes.",
+            "चरण 2: संबंधित योजनाएँ खोजें।",
+            "पायरी 2: संबंधित योजना शोधा."
+        )
+    )
 
-    st.info("Step 3: Check preliminary eligibility.")
+    st.info(
+        local(
+            "Step 3: Check eligibility conditions.",
+            "चरण 3: पात्रता की शर्तें देखें।",
+            "पायरी 3: पात्रतेच्या अटी तपासा."
+        )
+    )
 
-    st.info("Step 4: Review the document checklist.")
+    st.info(
+        local(
+            "Step 4: Review required documents.",
+            "चरण 4: आवश्यक दस्तावेज देखें।",
+            "पायरी 4: आवश्यक कागदपत्रे तपासा."
+        )
+    )
 
-    st.info("Step 5: Ask the AI assistant for guidance.")
-
-    st.success(
-        "Select Find My Schemes from the sidebar to begin."
+    st.info(
+        local(
+            "Step 5: Ask JanSetu AI.",
+            "चरण 5: जनसेतु एआई से पूछें।",
+            "पायरी 5: जनसेतु एआयला विचारा."
+        )
     )
 
 
 # FIND MY SCHEMES PAGE
 
-elif page == "Find My Schemes":
+elif page == "find":
 
-    st.header("👤 Citizen Profile")
+    st.header("👤 " + t("profile"))
 
-    st.caption(
-        "Enter general profile information. "
-        "Do not enter Aadhaar, bank details or your name."
-    )
+    st.caption(t("privacy"))
 
     col1, col2 = st.columns(2)
 
     with col1:
 
         age = st.number_input(
-            "Enter your age",
+            t("age"),
             min_value=1,
             max_value=120,
-            value=20
+            value=20,
+            key="profile_age"
         )
 
         state = st.selectbox(
-            "Select your state",
-            [
-                "Maharashtra",
-                "Other State"
-            ]
+            t("state"),
+            ["Maharashtra", "Other State"],
+            format_func=lambda x: (
+                local("Maharashtra", "महाराष्ट्र", "महाराष्ट्र")
+                if x == "Maharashtra"
+                else local("Other State", "अन्य राज्य", "इतर राज्य")
+            ),
+            key="profile_state"
         )
 
     with col2:
 
         occupation = st.selectbox(
-            "Select your occupation",
+            t("occupation"),
             [
                 "Student",
                 "Farmer",
@@ -266,30 +360,48 @@ elif page == "Find My Schemes":
                 "Street Vendor",
                 "Artisan",
                 "Other"
-            ]
+            ],
+            format_func=category_label,
+            key="profile_occupation"
         )
 
         income_group = st.selectbox(
-            "Annual family income",
-            [
-                "Prefer not to say",
-                "Up to Rs. 2.5 lakh",
-                "Above Rs. 2.5 lakh to Rs. 8 lakh",
-                "Above Rs. 8 lakh"
-            ]
+            t("income"),
+            ["unknown", "low", "middle", "high"],
+            format_func=lambda x: {
+                "unknown": local(
+                    "Prefer not to say",
+                    "नहीं बताना चाहते",
+                    "सांगू इच्छित नाही"
+                ),
+                "low": local(
+                    "Up to ₹2.5 lakh",
+                    "₹2.5 लाख तक",
+                    "₹2.5 लाख पर्यंत"
+                ),
+                "middle": local(
+                    "Above ₹2.5 lakh to ₹8 lakh",
+                    "₹2.5 लाख से अधिक और ₹8 लाख तक",
+                    "₹2.5 लाखांपेक्षा जास्त ते ₹8 लाख"
+                ),
+                "high": local(
+                    "Above ₹8 lakh",
+                    "₹8 लाख से अधिक",
+                    "₹8 लाखांपेक्षा जास्त"
+                )
+            }[x],
+            key="profile_income"
         )
 
     income_values = {
-        "Prefer not to say": None,
-        "Up to Rs. 2.5 lakh": 250000,
-        "Above Rs. 2.5 lakh to Rs. 8 lakh": 800000,
-        "Above Rs. 8 lakh": 800001
+        "unknown": None,
+        "low": 250000,
+        "middle": 800000,
+        "high": 800001
     }
 
-    income = income_values[income_group]
-
     interests = st.multiselect(
-        "Select your areas of interest",
+        t("interests"),
         [
             "Student",
             "Farmer",
@@ -300,31 +412,31 @@ elif page == "Find My Schemes":
             "Street Vendor",
             "Artisan",
             "Insurance"
-        ]
+        ],
+        format_func=category_label,
+        key="profile_interests"
     )
 
     profile = {
         "age": age,
         "state": state,
         "occupation": occupation,
-        "income": income,
+        "income": income_values[income_group],
         "interests": interests
     }
 
-    st.caption(
-        "Income ranges are used only for the preliminary "
-        "threshold checks currently implemented."
-    )
-
     st.divider()
 
-    st.header("📋 Recommended Government Schemes")
+    st.header("📋 " + t("schemes"))
 
     if state != "Maharashtra":
 
         st.warning(
-            "Personalized recommendations are currently "
-            "limited to Maharashtra."
+            local(
+                "Personalized matching currently supports Maharashtra only.",
+                "व्यक्तिगत योजना सुझाव अभी केवल महाराष्ट्र के लिए उपलब्ध हैं।",
+                "वैयक्तिक योजना सूचना सध्या फक्त महाराष्ट्रासाठी उपलब्ध आहेत."
+            )
         )
 
     else:
@@ -334,153 +446,206 @@ elif page == "Find My Schemes":
         if schemes:
 
             st.success(
-                f"{len(schemes)} relevant schemes found."
-            )
-
-            st.caption(
-                "Results include both matching and "
-                "non-matching conditions for comparison."
+                local(
+                    f"{len(schemes)} relevant schemes found.",
+                    f"{len(schemes)} संबंधित योजनाएँ मिलीं।",
+                    f"{len(schemes)} संबंधित योजना सापडल्या."
+                )
             )
 
             for scheme in schemes:
 
-                display_scheme(
-                    scheme,
-                    "recommendation"
-                )
+                display_scheme(scheme, "recommendation")
 
         else:
 
-            st.warning(
-                "No matching schemes in the current database. "
-                "Try selecting additional interests."
-            )
+            st.warning(t("no_results"))
 
 
 # SEARCH SCHEMES PAGE
 
-elif page == "Search Schemes":
+elif page == "search":
 
-    st.header("🔍 Search Government Schemes")
+    st.header("🔍 " + t("search"))
 
     query = st.text_input(
-        "Search by scheme name or category",
-        placeholder="Example: Farmer, Pension, Scholarship"
+        local(
+            "Search by English scheme name or category",
+            "योजना का अंग्रेजी नाम या श्रेणी खोजें",
+            "योजनेचे इंग्रजी नाव किंवा प्रकार शोधा"
+        ),
+        placeholder="PM-KISAN, Farmer, Pension"
     )
 
     results = search_schemes(query)
 
     st.write(
-        f"{len(results)} schemes found."
+        local(
+            f"{len(results)} schemes found",
+            f"{len(results)} योजनाएँ मिलीं",
+            f"{len(results)} योजना सापडल्या"
+        )
     )
 
     if results:
 
         for scheme in results:
 
-            display_scheme(
-                scheme,
-                "search"
-            )
+            display_scheme(scheme, "search")
 
     else:
 
-        st.warning(
-            "No schemes found. Try another search."
-        )
+        st.warning(t("no_results"))
 
 
-# AI ASSISTANT PAGE
+# ADVANCED AI CHATBOT PAGE
 
-elif page == "AI Assistant":
+elif page == "assistant":
 
-    st.header("🤖 JanSetu AI Assistant")
+    st.header("🤖 " + t("assistant"))
 
     st.write(
-        "Ask questions about government schemes in "
-        "English, Hindi or Marathi."
+        local(
+            "Ask questions about government schemes.",
+            "सरकारी योजनाओं के बारे में प्रश्न पूछें।",
+            "सरकारी योजनांबद्दल प्रश्न विचारा."
+        )
+    )
+
+    st.warning(t("privacy"))
+
+    st.caption(
+        local(
+            "Questions and recent conversation are sent to Gemini AI.",
+            "प्रश्न और हाल की बातचीत जेमिनी एआई को भेजी जाती है।",
+            "प्रश्न आणि अलीकडील संभाषण जेमिनी एआयला पाठवले जाते."
+        )
     )
 
     schemes = load_schemes()
 
-    if schemes:
+    if not schemes:
 
-        selected_name = st.selectbox(
+        st.warning(t("no_results"))
+        st.stop()
+
+    scheme_map = {
+        scheme["id"]: scheme
+        for scheme in schemes
+    }
+
+    selected_id = st.selectbox(
+        local(
             "Select Government Scheme",
-            [
-                scheme["name"]
-                for scheme in schemes
-            ]
-        )
+            "सरकारी योजना चुनें",
+            "सरकारी योजना निवडा"
+        ),
+        list(scheme_map.keys()),
+        format_func=lambda x: scheme_map[x]["name"],
+        key="chat_scheme"
+    )
 
-        selected_scheme = next(
-            scheme
-            for scheme in schemes
-            if scheme["name"] == selected_name
-        )
+    selected_scheme = scheme_map[selected_id]
 
-        st.info(
-            selected_scheme["description"]
-        )
+    history_key = str(selected_id)
 
-        st.warning(
-            "Your question is sent to Gemini AI. "
-            "Do not enter personal, financial or "
-            "identification information."
-        )
+    if history_key not in st.session_state.chat_histories:
 
-        question = st.text_area(
-            "Ask your question",
-            placeholder="What documents are required?"
-        )
+        st.session_state.chat_histories[history_key] = []
+
+    if st.button("🗑️ " + t("clear")):
+
+        st.session_state.chat_histories[history_key] = []
+
+    history = st.session_state.chat_histories[history_key]
+
+    st.info(selected_scheme["description"])
+
+    # DISPLAY PREVIOUS MESSAGES
+
+    for message in history:
+
+        with st.chat_message(message["role"]):
+
+            st.markdown(message["content"])
+
+    # SUGGESTED QUESTIONS
+
+    st.subheader(t("suggested"))
+
+    suggested_prompt = None
+
+    for index, question in enumerate(
+        get_suggested_questions(language)
+    ):
 
         if st.button(
-            "Ask JanSetu AI",
-            type="primary"
+            question,
+            key=f"suggested_{selected_id}_{index}"
         ):
 
-            if question.strip():
+            suggested_prompt = question
 
-                with st.spinner(
-                    "JanSetu AI is generating an answer..."
-                ):
+    # CHAT INPUT
 
-                    answer = ask_ai(
-                        question,
-                        language,
-                        selected_scheme
-                    )
+    user_prompt = st.chat_input(
+        t("question"),
+        max_chars=1500
+    )
 
-                st.subheader("AI Response")
+    prompt = user_prompt or suggested_prompt
 
-                st.markdown(answer)
+    # GENERATE AI RESPONSE
 
-                st.link_button(
-                    "Verify on Official Website",
-                    selected_scheme["official_url"]
+    if prompt and prompt.strip():
+
+        previous_history = history.copy()
+
+        history.append({
+            "role": "user",
+            "content": prompt
+        })
+
+        with st.chat_message("user"):
+
+            st.markdown(prompt)
+
+        with st.chat_message("assistant"):
+
+            with st.spinner(
+                local(
+                    "Generating answer...",
+                    "उत्तर तैयार हो रहा है...",
+                    "उत्तर तयार होत आहे..."
+                )
+            ):
+
+                answer = chat_with_ai(
+                    prompt,
+                    language,
+                    selected_scheme,
+                    previous_history
                 )
 
-                st.caption(
-                    "AI-generated information may contain "
-                    "errors. Confirm all details with the "
-                    "official government department."
-                )
+            st.markdown(answer)
 
-            else:
+        history.append({
+            "role": "assistant",
+            "content": answer
+        })
 
-                st.warning(
-                    "Please enter a question."
-                )
+    st.link_button(
+        t("official"),
+        selected_scheme["official_url"]
+    )
 
-    else:
-
-        st.warning("No scheme data available.")
+    st.caption(t("disclaimer"))
 
 
-# Footer
+# FOOTER
 
 st.divider()
 
 st.caption(
-    "JanSetu AI | Day 3 | AI for Social Impact"
+    "JanSetu AI | Day 4 | AI for Social Impact"
 )
