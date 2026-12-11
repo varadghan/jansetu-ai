@@ -1,3 +1,4 @@
  streamlit
 google-genai<3
 python-dotenv
+gTTS

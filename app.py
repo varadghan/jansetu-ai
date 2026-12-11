@@ -6,6 +6,11 @@ from src.translations import translate
 from src.chatbot import chat_with_ai, get_suggested_questions
 from src.chatbot import chat_general, get_general_suggested_questions
 from src.retriever import retrieve_schemes
+from src.accessibility import (
+    render_voice_input,
+    render_voice_output,
+    render_scheme_tools
+)
 
 # PAGE CONFIGURATION
 
@@ -220,6 +225,14 @@ def display_scheme(scheme, prefix):
                 )
             )
 
+                # DOWNLOAD CHECKLIST AND APPLICATION GUIDANCE
+
+        render_scheme_tools(
+            scheme,
+            prefix,
+            language
+        )
+        
         # OFFICIAL WEBSITE
 
         st.link_button(
@@ -660,8 +673,14 @@ elif page == "assistant":
             ):
 
                 suggested_prompt = question
+    # VOICE INPUT
 
-    # USER CHAT INPUT
+    voice_prompt = render_voice_input(
+        language,
+        history_key
+    )
+
+       # USER CHAT INPUT
 
     user_prompt = st.chat_input(
         local(
@@ -672,14 +691,13 @@ elif page == "assistant":
         max_chars=1500
     )
 
-    prompt = user_prompt or suggested_prompt
+    prompt = user_prompt or suggested_prompt or voice_prompt
 
     # GENERATE AI RESPONSE
 
     if prompt and prompt.strip():
 
         previous_history = history.copy()
-
         history.append({
             "role": "user",
             "content": prompt
@@ -718,10 +736,18 @@ elif page == "assistant":
 
             st.markdown(answer)
 
-        history.append({
+            history.append({
             "role": "assistant",
-            "content": answer
+            "content": answer,
+            "language": language
         })
+                # TEXT TO SPEECH
+
+    render_voice_output(
+        history,
+        language,
+        history_key
+    )
 
     # OFFICIAL GOVERNMENT SOURCES
 
@@ -778,5 +804,5 @@ elif page == "assistant":
 st.divider()
 
 st.caption(
-    "JanSetu AI | Day 4 | AI for Social Impact"
+    "JanSetu AI | Day 5 | AI for Social Impact"
 )
