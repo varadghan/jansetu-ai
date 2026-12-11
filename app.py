@@ -4,7 +4,8 @@ from src.matcher import load_schemes, recommend_schemes
 from src.search import search_schemes
 from src.translations import translate
 from src.chatbot import chat_with_ai, get_suggested_questions
-
+from src.chatbot import chat_general, get_general_suggested_questions
+from src.retriever import retrieve_schemes
 
 # PAGE CONFIGURATION
 
@@ -500,15 +501,19 @@ elif page == "search":
 
 # ADVANCED AI CHATBOT PAGE
 
+# ==========================================
+# DAY 4.1 - ADVANCED GENERAL AI CHATBOT
+# ==========================================
+
 elif page == "assistant":
 
     st.header("🤖 " + t("assistant"))
 
     st.write(
         local(
-            "Ask questions about government schemes.",
-            "सरकारी योजनाओं के बारे में प्रश्न पूछें।",
-            "सरकारी योजनांबद्दल प्रश्न विचारा."
+            "Discover government schemes with JanSetu AI.",
+            "जनसेतु एआई से सरकारी योजनाएँ खोजें।",
+            "जनसेतु एआयच्या मदतीने सरकारी योजना शोधा."
         )
     )
 
@@ -516,52 +521,118 @@ elif page == "assistant":
 
     st.caption(
         local(
-            "Questions and recent conversation are sent to Gemini AI.",
-            "प्रश्न और हाल की बातचीत जेमिनी एआई को भेजी जाती है।",
-            "प्रश्न आणि अलीकडील संभाषण जेमिनी एआयला पाठवले जाते."
+            "Questions and recent conversation are sent to Gemini AI. Do not enter sensitive personal information.",
+            "प्रश्न और हाल की बातचीत जेमिनी एआई को भेजी जाती है। निजी जानकारी दर्ज न करें।",
+            "प्रश्न आणि अलीकडील संभाषण जेमिनी एआयला पाठवले जाते. संवेदनशील माहिती देऊ नका."
         )
     )
 
-    schemes = load_schemes()
+    # ASSISTANT MODE SELECTION
 
-    if not schemes:
-
-        st.warning(t("no_results"))
-        st.stop()
-
-    scheme_map = {
-        scheme["id"]: scheme
-        for scheme in schemes
-    }
-
-    selected_id = st.selectbox(
+    assistant_mode = st.radio(
         local(
-            "Select Government Scheme",
-            "सरकारी योजना चुनें",
-            "सरकारी योजना निवडा"
+            "Choose Assistant Mode",
+            "सहायक का प्रकार चुनें",
+            "सहाय्यकाचा प्रकार निवडा"
         ),
-        list(scheme_map.keys()),
-        format_func=lambda x: scheme_map[x]["name"],
-        key="chat_scheme"
+        ["general", "specific"],
+        format_func=lambda mode: {
+            "general": local(
+                "General AI Assistant",
+                "सामान्य एआई सहायक",
+                "सामान्य एआय सहाय्यक"
+            ),
+            "specific": local(
+                "Specific Scheme Assistant",
+                "विशिष्ट योजना सहायक",
+                "विशिष्ट योजना सहाय्यक"
+            )
+        }[mode],
+        key="assistant_mode"
     )
 
-    selected_scheme = scheme_map[selected_id]
+    st.divider()
 
-    history_key = str(selected_id)
+    selected_scheme = None
+
+    # GENERAL AI MODE
+
+    if assistant_mode == "general":
+
+        st.success(
+            local(
+                "Ask about any government scheme in our database. No scheme selection required.",
+                "हमारे डेटाबेस की किसी भी सरकारी योजना के बारे में पूछें। योजना चुनना आवश्यक नहीं है।",
+                "आमच्या डेटाबेसमधील कोणत्याही सरकारी योजनेबद्दल विचारा. योजना निवडण्याची गरज नाही."
+            )
+        )
+
+        history_key = "general_chat"
+
+        suggested_questions = (
+            get_general_suggested_questions(language)
+        )
+
+    # SPECIFIC SCHEME MODE
+
+    else:
+
+        schemes = load_schemes()
+
+        if not schemes:
+
+            st.warning(t("no_results"))
+
+            st.stop()
+
+        scheme_map = {
+            scheme["id"]: scheme
+            for scheme in schemes
+        }
+
+        selected_id = st.selectbox(
+            local(
+                "Select Government Scheme",
+                "सरकारी योजना चुनें",
+                "सरकारी योजना निवडा"
+            ),
+            list(scheme_map.keys()),
+            format_func=lambda x: scheme_map[x]["name"],
+            key="chat_scheme"
+        )
+
+        selected_scheme = scheme_map[selected_id]
+
+        history_key = str(selected_id)
+
+        suggested_questions = (
+            get_suggested_questions(language)
+        )
+
+        st.info(selected_scheme["description"])
+
+    # CONVERSATION MEMORY
+
+    if "chat_histories" not in st.session_state:
+
+        st.session_state.chat_histories = {}
 
     if history_key not in st.session_state.chat_histories:
 
         st.session_state.chat_histories[history_key] = []
 
-    if st.button("🗑️ " + t("clear")):
+    # CLEAR CHAT
+
+    if st.button(
+        "🗑️ " + t("clear"),
+        key=f"clear_{history_key}"
+    ):
 
         st.session_state.chat_histories[history_key] = []
 
     history = st.session_state.chat_histories[history_key]
 
-    st.info(selected_scheme["description"])
-
-    # DISPLAY PREVIOUS MESSAGES
+    # DISPLAY CHAT HISTORY
 
     for message in history:
 
@@ -571,25 +642,33 @@ elif page == "assistant":
 
     # SUGGESTED QUESTIONS
 
-    st.subheader(t("suggested"))
-
-    suggested_prompt = None
-
-    for index, question in enumerate(
-        get_suggested_questions(language)
+    with st.expander(
+        "💡 " + t("suggested"),
+        expanded=not bool(history)
     ):
 
-        if st.button(
-            question,
-            key=f"suggested_{selected_id}_{index}"
+        suggested_prompt = None
+
+        for index, question in enumerate(
+            suggested_questions
         ):
 
-            suggested_prompt = question
+            if st.button(
+                question,
+                key=f"suggested_{history_key}_{index}",
+                use_container_width=True
+            ):
 
-    # CHAT INPUT
+                suggested_prompt = question
+
+    # USER CHAT INPUT
 
     user_prompt = st.chat_input(
-        t("question"),
+        local(
+            "Ask about government schemes...",
+            "सरकारी योजनाओं के बारे में पूछें...",
+            "सरकारी योजनांबद्दल विचारा..."
+        ),
         max_chars=1500
     )
 
@@ -614,18 +693,28 @@ elif page == "assistant":
 
             with st.spinner(
                 local(
-                    "Generating answer...",
-                    "उत्तर तैयार हो रहा है...",
-                    "उत्तर तयार होत आहे..."
+                    "Finding relevant information...",
+                    "संबंधित जानकारी खोज रहे हैं...",
+                    "संबंधित माहिती शोधत आहे..."
                 )
             ):
 
-                answer = chat_with_ai(
-                    prompt,
-                    language,
-                    selected_scheme,
-                    previous_history
-                )
+                if assistant_mode == "general":
+
+                    answer = chat_general(
+                        prompt,
+                        language,
+                        previous_history
+                    )
+
+                else:
+
+                    answer = chat_with_ai(
+                        prompt,
+                        language,
+                        selected_scheme,
+                        previous_history
+                    )
 
             st.markdown(answer)
 
@@ -634,13 +723,55 @@ elif page == "assistant":
             "content": answer
         })
 
-    st.link_button(
-        t("official"),
-        selected_scheme["official_url"]
-    )
+    # OFFICIAL GOVERNMENT SOURCES
+
+    st.divider()
+
+    if assistant_mode == "specific":
+
+        st.link_button(
+            t("official"),
+            selected_scheme["official_url"]
+        )
+
+    else:
+
+        with st.expander(
+            local(
+                "🔗 Government Scheme Source Directory",
+                "🔗 सरकारी योजनाओं के स्रोत",
+                "🔗 सरकारी योजनांचे स्रोत"
+            )
+        ):
+
+            user_questions = [
+                message["content"]
+                for message in history
+                if message["role"] == "user"
+            ]
+
+            search_context = " ".join(user_questions[-3:])
+
+            ranked_schemes = retrieve_schemes(
+                search_context
+            )
+
+            st.caption(
+                local(
+                    "Database links ranked by relevance. These are not confirmed eligibility results or verified AI citations.",
+                    "डेटाबेस के संबंधित लिंक। ये पात्रता की पुष्टि या सत्यापित एआई संदर्भ नहीं हैं।",
+                    "डेटाबेसमधील संबंधित लिंक. ही पात्रतेची पुष्टी किंवा पडताळलेले एआय संदर्भ नाहीत."
+                )
+            )
+
+            for scheme in ranked_schemes:
+
+                st.link_button(
+                    scheme["name"],
+                    scheme["official_url"]
+                )
 
     st.caption(t("disclaimer"))
-
 
 # FOOTER
 
