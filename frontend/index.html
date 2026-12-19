@@ -1,0 +1,2223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JanSetu AI | Government Scheme Assistant</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --blue: #164E63;
+  --green: #16866A;
+  --orange: #F2A93B;
+  --yellow: #F5F2A9;
+  --navy: #253247;
+  --white: #FFFFFF;
+  --light: #F5F9F8;
+  --muted: #667788;
+  --border: #E0E8E8;
+  --shadow: 0 8px 28px rgba(37,50,71,.08);
+  --radius: 14px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', 'Noto Sans Devanagari', sans-serif;
+  color: var(--navy);
+  background: var(--white);
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: 'Poppins', 'Noto Sans Devanagari', sans-serif;
+  line-height: 1.2;
+}
+
+a { text-decoration: none; color: inherit; }
+
+button, input, select {
+  font: inherit;
+}
+
+button { cursor: pointer; }
+
+.container {
+  width: min(1160px, 90%);
+  margin: auto;
+}
+
+section { padding: 78px 0; }
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 38px;
+}
+
+.section-heading h2 {
+  color: var(--blue);
+  font-size: clamp(26px, 4vw, 36px);
+  margin-bottom: 10px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  max-width: 650px;
+  margin: auto;
+}
+
+.tag {
+  display: inline-block;
+  color: var(--green);
+  background: #E8F4EF;
+  border-radius: 30px;
+  padding: 7px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 10px;
+  padding: 13px 21px;
+  font-weight: 600;
+  transition: .25s;
+}
+
+.btn-primary {
+  background: var(--green);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: var(--blue);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  background: white;
+  color: var(--blue);
+  border: 1px solid var(--green);
+}
+
+.btn-secondary:hover {
+  background: #E8F4EF;
+}
+
+.btn-accent {
+  background: var(--orange);
+  color: var(--navy);
+}
+
+.btn-accent:hover { filter: brightness(.96); }
+
+/* NAVIGATION */
+
+.navbar {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.nav-inner {
+  min-height: 76px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--blue);
+  font-family: 'Poppins', sans-serif;
+  font-size: 21px;
+  font-weight: 800;
+}
+
+.brand-mark {
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  background: var(--blue);
+  color: white;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  font-size: 22px;
+}
+
+.brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.nav-links a {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+.nav-links a:hover { color: var(--green); }
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.language-select {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 9px;
+  color: var(--blue);
+  background: white;
+}
+
+.menu-toggle {
+  display: none;
+  border: 0;
+  background: transparent;
+  font-size: 26px;
+  color: var(--blue);
+}
+
+/* HERO */
+
+.hero {
+  background: linear-gradient(115deg, #F4F8F7 0%, #F5F2A9 100%);
+  padding: 75px 0;
+  overflow: hidden;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  align-items: center;
+  gap: 45px;
+}
+
+.hero h1 {
+  font-size: clamp(34px, 5vw, 54px);
+  color: var(--blue);
+  margin-bottom: 20px;
+}
+
+.hero h1 span { color: var(--green); }
+
+.hero-text {
+  font-size: 17px;
+  color: var(--navy);
+  max-width: 570px;
+  margin-bottom: 26px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hero-note {
+  margin-top: 22px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.hero-art {
+  min-height: 330px;
+  display: grid;
+  place-items: center;
+}
+
+.hero-art img {
+  width: 100%;
+  max-height: 410px;
+  object-fit: contain;
+  border-radius: var(--radius);
+}
+
+.hero-placeholder {
+  width: 100%;
+  min-height: 330px;
+  border-radius: 24px;
+  background: rgba(255,255,255,.65);
+  border: 1px dashed #A8C6BC;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 30px;
+  color: var(--blue);
+}
+
+.hero-placeholder .people {
+  font-size: 70px;
+  margin-bottom: 15px;
+}
+
+/* TRUST STRIP */
+
+.trust-strip {
+  background: var(--blue);
+  color: white;
+  padding: 18px 0;
+}
+
+.trust-inner {
+  display: flex;
+  justify-content: space-around;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* CATEGORY */
+
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.category-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 25px 18px;
+  text-align: center;
+  transition: .25s;
+  cursor: pointer;
+}
+
+.category-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+  border-color: var(--green);
+}
+
+.category-icon {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+  display: grid;
+  place-items: center;
+  border-radius: 17px;
+  background: #E8F4EF;
+  font-size: 28px;
+}
+
+.category-card h3 {
+  color: var(--blue);
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.category-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ELIGIBILITY */
+
+.eligibility {
+  background: var(--light);
+}
+
+.eligibility-box {
+  max-width: 800px;
+  margin: auto;
+  background: white;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  border-radius: 20px;
+  padding: 32px;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--navy);
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  background: white;
+  color: var(--navy);
+  outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px rgba(22,134,106,.12);
+}
+
+.form-submit {
+  margin-top: 23px;
+}
+
+.result {
+  display: none;
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 12px;
+  background: #E8F4EF;
+  color: var(--blue);
+}
+
+/* SCHEMES */
+
+.scheme-tools {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+}
+
+.search-box {
+  flex: 1;
+  min-width: 220px;
+  padding: 12px 15px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.scheme-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.scheme-card {
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 23px;
+  box-shadow: 0 4px 15px rgba(37,50,71,.04);
+  transition: .25s;
+  background: white;
+}
+
+.scheme-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+}
+
+.scheme-label {
+  display: inline-block;
+  background: #FFF3DD;
+  color: #8B5A0A;
+  padding: 5px 10px;
+  font-size: 11px;
+  border-radius: 30px;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.scheme-card h3 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 18px;
+  color: var(--blue);
+  margin-bottom: 10px;
+}
+
+.scheme-card p {
+  color: var(--muted);
+  font-size: 14px;
+  min-height: 68px;
+  margin-bottom: 17px;
+}
+
+.scheme-card a {
+  color: var(--green);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* AI ASSISTANT */
+
+.ai-section {
+  background: var(--blue);
+  color: white;
+}
+
+.ai-section .section-heading h2 { color: white; }
+.ai-section .section-heading p { color: #D9E8E8; }
+
+.chat-box {
+  max-width: 780px;
+  margin: auto;
+  background: white;
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 35px rgba(0,0,0,.15);
+  color: var(--navy);
+}
+
+.chat-header {
+  background: #E8F4EF;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.chat-avatar {
+  width: 42px;
+  height: 42px;
+  background: var(--green);
+  color: white;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+.chat-header small { color: var(--green); }
+
+.chat-messages {
+  padding: 22px;
+  min-height: 210px;
+  max-height: 310px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.message {
+  max-width: 85%;
+  padding: 12px 15px;
+  border-radius: 13px;
+  font-size: 14px;
+}
+
+.bot-message {
+  background: #F0F5F4;
+  align-self: flex-start;
+}
+
+.user-message {
+  background: var(--green);
+  color: white;
+  align-self: flex-end;
+}
+
+.chat-input-area {
+  padding: 15px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  gap: 10px;
+}
+
+.chat-input-area input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+}
+
+/* HOW IT WORKS */
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.step-card {
+  text-align: center;
+  padding: 22px 15px;
+}
+
+.step-number {
+  width: 50px;
+  height: 50px;
+  display: grid;
+  place-items: center;
+  margin: 0 auto 16px;
+  background: var(--yellow);
+  color: var(--blue);
+  border-radius: 50%;
+  font-weight: 800;
+  font-size: 19px;
+}
+
+.step-card h3 {
+  color: var(--blue);
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.step-card p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* UPDATES */
+
+.updates {
+  background: var(--light);
+}
+
+.update-list {
+  max-width: 850px;
+  margin: auto;
+  display: grid;
+  gap: 14px;
+}
+
+.update-item {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  align-items: center;
+}
+
+.update-item h3 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 16px;
+  color: var(--blue);
+}
+
+.update-item p {
+  font-size: 13px;
+  color: var(--muted);
+  margin-top: 5px;
+}
+
+/* WHY JANSETU */
+
+.why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.why-card {
+  padding: 25px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: white;
+}
+
+.why-card h3 {
+  font-family: 'Manrope', sans-serif;
+  color: var(--blue);
+  font-size: 17px;
+  margin: 12px 0 8px;
+}
+
+.why-card p {
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.why-icon { font-size: 27px; }
+
+/* CTA */
+
+.cta {
+  background: var(--yellow);
+  text-align: center;
+  padding: 65px 0;
+}
+
+.cta h2 {
+  color: var(--blue);
+  font-size: clamp(26px, 4vw, 36px);
+  margin-bottom: 13px;
+}
+
+.cta p {
+  color: var(--navy);
+  margin-bottom: 22px;
+}
+
+/* FOOTER */
+
+footer {
+  background: var(--navy);
+  color: white;
+  padding: 50px 0 20px;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 35px;
+  margin-bottom: 35px;
+}
+
+.footer-brand {
+  font-family: 'Poppins', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+footer p, footer a {
+  color: #D7E0E8;
+  font-size: 14px;
+}
+
+footer h3 {
+  font-family: 'Manrope', sans-serif;
+  font-size: 15px;
+  margin-bottom: 13px;
+}
+
+.footer-links {
+  display: grid;
+  gap: 9px;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.18);
+  padding-top: 18px;
+  text-align: center;
+  color: #D7E0E8;
+  font-size: 12px;
+}
+
+/* ACCESSIBILITY */
+
+.accessibility {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 90;
+  background: var(--orange);
+  color: var(--navy);
+  border: 0;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  font-size: 22px;
+  box-shadow: var(--shadow);
+}
+
+.large-text { font-size: 115%; }
+.high-contrast { filter: contrast(1.2); }
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 25px;
+  transform: translateX(-50%);
+  background: var(--navy);
+  color: white;
+  padding: 12px 20px;
+  border-radius: 9px;
+  display: none;
+  z-index: 200;
+}
+
+/* MOBILE */
+
+@media(max-width: 900px) {
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 76px;
+    left: 0;
+    right: 0;
+    background: white;
+    padding: 22px 5%;
+    flex-direction: column;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-links.open { display: flex; }
+
+  .menu-toggle { display: block; }
+
+  .nav-actions .btn { display: none; }
+
+  .hero-grid { grid-template-columns: 1fr; }
+  .hero-art { min-height: 220px; }
+  .category-grid { grid-template-columns: repeat(2, 1fr); }
+  .scheme-grid { grid-template-columns: repeat(2, 1fr); }
+  .steps-grid { grid-template-columns: repeat(2, 1fr); }
+  .why-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 580px) {
+  section { padding: 55px 0; }
+  .hero { padding: 55px 0; }
+  .hero h1 { font-size: 35px; }
+  .hero-text { font-size: 15px; }
+  .category-grid,
+  .scheme-grid,
+  .steps-grid,
+  .why-grid,
+  .form-grid,
+  .footer-grid { grid-template-columns: 1fr; }
+
+  .eligibility-box { padding: 22px 17px; }
+  .update-item { align-items: flex-start; flex-direction: column; }
+  .trust-inner { justify-content: flex-start; }
+  .chat-input-area { flex-wrap: wrap; }
+  .chat-input-area input { width: 100%; flex-basis: 100%; }
+}
+
+/* LOCAL BRAND ASSETS AND RESPONSIVE HEADER */
+.brand { flex: 0 0 auto; }
+.brand-mark {
+  width: clamp(152px, 18vw, 216px);
+  height: auto;
+  background: #fff;
+  border-radius: 0;
+  display: block;
+}
+.brand-mark img { display: block; width: 100%; height: auto; object-fit: contain; }
+.hero-art { min-height: 0; }
+.hero-art img { display: block; width: 100%; height: auto; max-height: none; object-fit: contain; }
+.demo-notice { padding: 10px 0; font-size: 13px; color: var(--navy); }
+
+/* Homepage entry motion: short, non-looping movement. */
+@keyframes heroEnter {
+  from { opacity: 0; transform: translateY(22px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes artworkEnter {
+  from { opacity: 0; transform: translateX(24px) scale(.97); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+.hero-grid > div:first-child { animation: heroEnter .7s ease-out both; }
+.hero-art img { animation: artworkEnter .95s .12s ease-out both; }
+#schemes { scroll-margin-top: 76px; }
+[data-screen][hidden] { display: none !important; }
+.nav-links a[aria-current="page"] { color: var(--green); text-decoration: underline; text-underline-offset: 6px; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.category-card:focus-visible { border-color: var(--green); }
+body { min-height: 100vh; display: flex; flex-direction: column; }
+main { flex: 1; }
+@media(max-width: 1100px) {
+  .nav-links {
+    display: none; position: absolute; top: 76px; left: 0; right: 0;
+    background: white; padding: 22px 5%; flex-direction: column;
+    align-items: flex-start; border-bottom: 1px solid var(--border);
+  }
+  .nav-links.open { display: flex; }
+  .menu-toggle { display:block; }
+  .nav-actions .btn { display:none; }
+}
+@media(max-width: 580px) {
+  .nav-inner, .nav-actions { gap: 8px; }
+  .brand-mark { width: clamp(120px, 42vw, 160px); }
+  .language-select { max-width: 102px; }
+  .hero-grid { gap: 24px; }
+  .hero-art { min-height: 0; }
+}
+@media(prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-grid > div:first-child, .hero-art img { animation: none; }
+  *, *::before, *::after { transition: none !important; }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+<header class="navbar">
+  <div class="container nav-inner">
+
+    <a href="#home" class="brand">
+      <div class="brand-mark">
+        <!-- Full wordmark; image contains the project name -->
+        <img src="assets/logo.webp" alt="JanSetu AI Logo"
+             onerror="this.style.display='none';this.parentElement.textContent='ज';">
+      </div>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#home">Home</a>
+      <a href="#categories">Explore Schemes</a>
+      <a href="#eligibility">Eligibility</a>
+      <a href="#assistant">AI Assistant</a>
+      <a href="#updates">Updates</a>
+    </nav>
+
+    <div class="nav-actions">
+      <select class="language-select" id="languageSelect"
+        aria-label="Select language">
+
+    <option value="English">English</option>
+    <option value="Hindi">हिन्दी</option>
+    <option value="Marathi">मराठी</option>
+
+</select>
+      <a href="#assistant" class="btn btn-primary">Get Started</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-controls="navLinks" aria-expanded="false">☰</button>
+    </div>
+
+  </div>
+</header>
+
+<main id="main-content">
+<div class="container demo-notice" role="note">Frontend preview • Sample data and demo assistant. Live Python/Gemini integration is pending.</div>
+
+<!-- HERO -->
+<section class="hero" id="home" data-screen="home">
+  <div class="container hero-grid">
+
+    <div>
+      <span class="tag">Your Government Scheme Companion</span>
+
+      <h1>
+        Government Schemes,<br>
+        <span>Made Simple for Everyone.</span>
+      </h1>
+
+      <p class="hero-text">
+        Discover government welfare schemes, check your eligibility,
+        understand required documents and get application guidance
+        in your preferred language.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#eligibility" class="btn btn-primary">Check Eligibility →</a>
+        <a href="#assistant" class="btn btn-secondary">Talk to JanSetu AI</a>
+      </div>
+
+      <p class="hero-note">
+        ✓ Multilingual support &nbsp; ✓ Easy guidance &nbsp; ✓ Citizen-first experience
+      </p>
+    </div>
+
+    <div class="hero-art">
+      <!-- Local homepage artwork -->
+      <img
+        src="assets/home-illustration.webp"
+        alt="Citizens accessing government schemes"
+        onerror="this.style.display='none';this.parentElement.innerHTML='<div class=hero-placeholder><div><div class=people>👨‍🌾 👩‍🎓 👨‍💼</div><h3>Government Services for Everyone</h3><p>Supporting citizens through accessible digital assistance.</p></div></div>';"
+      >
+    </div>
+
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip" id="home-trust" data-screen="home">
+  <div class="container trust-inner">
+    <span>🌐 Multilingual Assistance</span>
+    <span>✓ Simple Eligibility Guidance</span>
+    <span>🔒 Citizen-focused Experience</span>
+    <span>🇮🇳 Designed for India</span>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section id="categories" data-screen="explore">
+  <div class="container">
+    <div class="section-heading">
+      <span class="tag">Explore Opportunities</span>
+      <h2>Find Schemes by Category</h2>
+      <p>Explore government support designed for different needs and communities.</p>
+    </div>
+
+    <div class="category-grid">
+      <div class="category-card" data-category="Students">
+        <div class="category-icon">🎓</div>
+        <h3>Students</h3>
+        <p>Scholarships and education support</p>
+      </div>
+
+      <div class="category-card" data-category="Farmers">
+        <div class="category-icon">🌾</div>
+        <h3>Farmers</h3>
+        <p>Agriculture and financial assistance</p>
+      </div>
+
+      <div class="category-card" data-category="Women">
+        <div class="category-icon">👩</div>
+        <h3>Women</h3>
+        <p>Empowerment and welfare schemes</p>
+      </div>
+
+      <div class="category-card" data-category="Senior Citizens">
+        <div class="category-icon">👴</div>
+        <h3>Senior Citizens</h3>
+        <p>Pension and healthcare support</p>
+      </div>
+
+      <div class="category-card" data-category="Employment">
+        <div class="category-icon">💼</div>
+        <h3>Employment</h3>
+        <p>Skill development and job support</p>
+      </div>
+
+      <div class="category-card" data-category="Health">
+        <div class="category-icon">🏥</div>
+        <h3>Healthcare</h3>
+        <p>Medical and health assistance</p>
+      </div>
+
+      <div class="category-card" data-category="Housing">
+        <div class="category-icon">🏠</div>
+        <h3>Housing</h3>
+        <p>Housing and basic facilities</p>
+      </div>
+
+      <div class="category-card" data-category="Business">
+        <div class="category-icon">🏪</div>
+        <h3>Small Businesses</h3>
+        <p>Entrepreneurship and financial support</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ELIGIBILITY CHECKER -->
+<section class="eligibility" id="eligibility" data-screen="eligibility">
+  <div class="container">
+    <div class="section-heading">
+      <span class="tag">Quick Eligibility Checker</span>
+      <h2>Which Schemes Can You Apply For?</h2>
+      <p>Enter a few basic details to explore potentially relevant schemes.</p>
+    </div>
+
+    <div class="eligibility-box">
+   <form id="eligibilityForm">
+
+  <div class="form-grid">
+
+    <div class="form-group">
+      <label for="age">Your Age</label>
+      <input id="age" type="number" min="1" max="120"
+             placeholder="Enter age" required>
+    </div>
+
+    <div class="form-group">
+      <label for="state">Your State</label>
+      <select id="state" required>
+        <option value="Maharashtra">Maharashtra</option>
+        <option value="Other">Other State</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="occupation">Occupation</label>
+      <select id="occupation" required>
+        <option value="">Select occupation</option>
+        <option>Student</option>
+        <option>Farmer</option>
+        <option>Senior Citizen</option>
+        <option>Street Vendor</option>
+        <option>Artisan</option>
+        <option>Homemaker</option>
+        <option>Employee</option>
+        <option>Unemployed</option>
+        <option>Other</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="income">Annual Family Income (₹)</label>
+      <input id="income" type="number" min="0"
+             placeholder="Optional: Enter annual income">
+    </div>
+
+    <div class="form-group">
+      <label for="interest">Additional Scheme Interest</label>
+      <select id="interest">
+        <option value="">None</option>
+      </select>
+    </div>
+
+  </div>
+
+  <div class="form-submit">
+    <button class="btn btn-primary" type="submit">
+      Check My Eligibility →
+    </button>
+  </div>
+
+</form>
+
+      <div class="result" id="eligibilityResult" role="status"></div>
+      <p style="font-size:12px;color:#667788;margin-top:15px;">
+        Demo only: final eligibility depends on the official scheme rules and verification.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- POPULAR SCHEMES -->
+<section id="schemes" data-screen="explore">
+  <div class="container">
+    <div class="section-heading">
+      <span class="tag">Discover Government Support</span>
+      <h2>Popular Government Schemes</h2>
+      <p>Start exploring some well-known Indian government welfare programmes.</p>
+    </div>
+
+    <div class="scheme-tools">
+      <input class="search-box" id="schemeSearch" type="search"
+             placeholder="Search schemes...">
+    </div>
+
+    <div class="scheme-grid" id="schemeGrid">
+
+      <article class="scheme-card">
+        <span class="scheme-label">Farmers</span>
+        <h3>PM-KISAN</h3>
+        <p>Income support programme for eligible farmer families.</p>
+        <a href="https://pmkisan.gov.in/" target="_blank" rel="noopener">Official Website ↗</a>
+      </article>
+
+      <article class="scheme-card">
+        <span class="scheme-label">Healthcare</span>
+        <h3>Ayushman Bharat PM-JAY</h3>
+        <p>Health coverage for eligible families under the national programme.</p>
+        <a href="https://pmjay.gov.in/" target="_blank" rel="noopener">Official Website ↗</a>
+      </article>
+
+      <article class="scheme-card">
+        <span class="scheme-label">Women</span>
+        <h3>PM Ujjwala Yojana</h3>
+        <p>LPG connections for eligible households.</p>
+        <a href="https://www.pmuy.gov.in/" target="_blank" rel="noopener">Official Website ↗</a>
+      </article>
+
+      <article class="scheme-card">
+        <span class="scheme-label">Students</span>
+        <h3>National Scholarship Portal</h3>
+        <p>A platform to discover and apply for eligible scholarships.</p>
+        <a href="https://scholarships.gov.in/" target="_blank" rel="noopener">Official Website ↗</a>
+      </article>
+
+      <article class="scheme-card">
+        <span class="scheme-label">Housing</span>
+        <h3>PM Awas Yojana</h3>
+        <p>Government housing support for eligible beneficiaries.</p>
+        <a href="https://pmaymis.gov.in/" target="_blank" rel="noopener">Official Website ↗</a>
+      </article>
+
+      <article class="scheme-card">
+        <span class="scheme-label">Employment</span>
+        <h3>Skill India</h3>
+        <p>Explore skill development and vocational training initiatives.</p>
+        <a href="https://www.skillindia.gov.in/" target="_blank" rel="noopener">Official Website ↗</a>
+      </article>
+
+    </div>
+    <p id="noSchemes" style="display:none;text-align:center;margin-top:20px;">
+      No matching schemes found. Try another search.
+    </p>
+  </div>
+</section>
+
+<!-- AI ASSISTANT -->
+<section class="ai-section" id="assistant" data-screen="assistant">
+  <div class="container">
+    <div class="section-heading">
+      <span class="tag">Your Digital Government Guide</span>
+      <h2>Meet JanSetu AI</h2>
+      <p>Ask questions in simple language and explore government scheme information.</p>
+    </div>
+
+    <div class="chat-box">
+      <div class="chat-header">
+        <div class="chat-avatar">J</div>
+        <div>
+          <strong>JanSetu AI Assistant</strong><br>
+          <small>● Demo assistant</small>
+        </div>
+      </div>
+
+      <div class="chat-messages" id="chatMessages" aria-live="polite">
+        <div class="message bot-message">
+          Namaste! 🙏 I am JanSetu AI. How can I help you today?
+          You can ask me about scholarships, farmer schemes, healthcare or documents.
+        </div>
+      </div>
+
+      <div class="chat-input-area">
+        <input type="text" id="chatInput"
+               placeholder="Type your question here..."
+               aria-label="Ask JanSetu AI">
+        <button class="btn btn-primary" id="sendMessage">Send</button>
+        <button class="btn btn-secondary" id="voiceButton" type="button"
+                aria-label="Use voice input">🎤</button>
+      </div>
+    </div>
+    <p style="text-align:center;color:#D9E8E8;font-size:12px;margin-top:15px;">
+      Demo interface. Connect this chat to your existing AI backend for real answers.
+    </p>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works" data-screen="home">
+  <div class="container">
+    <div class="section-heading">
+      <span class="tag">Simple Process</span>
+      <h2>How JanSetu AI Works</h2>
+      <p>From discovering a scheme to understanding the next steps.</p>
+    </div>
+
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-number">01</div>
+        <h3>Tell Us About You</h3>
+        <p>Share basic details about your needs and circumstances.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">02</div>
+        <h3>Discover Schemes</h3>
+        <p>Explore schemes that may be relevant to your profile.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">03</div>
+        <h3>Check Eligibility</h3>
+        <p>Understand eligibility conditions and required documents.</p>
+      </div>
+
+      <div class="step-card">
+        <div class="step-number">04</div>
+        <h3>Get Guidance</h3>
+        <p>Follow clear steps to learn how to apply.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- UPDATES -->
+<section class="updates" id="updates" data-screen="updates">
+  <div class="container">
+    <div class="section-heading">
+      <span class="tag">Stay Informed</span>
+      <h2>Latest Government Updates</h2>
+      <p>Find official portals and information sources for scheme updates.</p>
+    </div>
+
+    <div class="update-list">
+      <div class="update-item">
+        <div>
+          <h3>Government Services and Schemes</h3>
+          <p>Explore services and information on the National Portal of India.</p>
+        </div>
+        <a class="btn btn-secondary" href="https://www.india.gov.in/" target="_blank" rel="noopener">Visit ↗</a>
+      </div>
+
+      <div class="update-item">
+        <div>
+          <h3>Maharashtra Government Services</h3>
+          <p>Access official Maharashtra government information and services.</p>
+        </div>
+        <a class="btn btn-secondary" href="https://www.maharashtra.gov.in/" target="_blank" rel="noopener">Visit ↗</a>
+      </div>
+
+      <div class="update-item">
+        <div>
+          <h3>MyScheme Portal</h3>
+          <p>Discover government schemes and explore their eligibility criteria.</p>
+        </div>
+        <a class="btn btn-secondary" href="https://www.myscheme.gov.in/" target="_blank" rel="noopener">Visit ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY JANSETU -->
+<section id="why-us" data-screen="home">
+  <div class="container">
+    <div class="section-heading">
+      <span class="tag">Our Purpose</span>
+      <h2>Why Choose JanSetu AI?</h2>
+      <p>Making government information easier to discover and understand.</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🌐</div>
+        <h3>Multilingual Access</h3>
+        <p>Understand scheme information in familiar languages.</p>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon">🤝</div>
+        <h3>Citizen First</h3>
+        <p>Designed around people's needs, questions and everyday challenges.</p>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon">✨</div>
+        <h3>Simple Guidance</h3>
+        <p>Break down complex scheme information into understandable steps.</p>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon">📋</div>
+        <h3>Document Clarity</h3>
+        <p>Learn about documents commonly required for applications.</p>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon">♿</div>
+        <h3>Accessible Experience</h3>
+        <p>Clear layouts and easy navigation for different users.</p>
+      </div>
+
+      <div class="why-card">
+        <div class="why-icon">🤖</div>
+        <h3>AI Assistance</h3>
+        <p>Ask questions naturally and get guided scheme discovery.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" id="home-cta" data-screen="home">
+  <div class="container">
+    <span class="tag">Your Bridge to Government Support</span>
+    <h2>Let's Make Government Schemes Accessible to All.</h2>
+    <p>Start exploring support that may be relevant to you and your family.</p>
+    <a href="#categories" class="btn btn-primary">Explore Schemes Now →</a>
+  </div>
+</section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">JanSetu AI</div>
+        <p>
+          Bridging the gap between citizens and government welfare schemes
+          through accessible, multilingual AI assistance.
+        </p>
+      </div>
+
+      <div>
+        <h3>Explore</h3>
+        <div class="footer-links">
+          <a href="#categories">Scheme Categories</a>
+          <a href="#eligibility">Eligibility Checker</a>
+          <a href="#assistant">AI Assistant</a>
+          <a href="#updates">Updates</a>
+        </div>
+      </div>
+
+      <div>
+        <h3>Useful Links</h3>
+        <div class="footer-links">
+          <a href="https://www.india.gov.in/" target="_blank" rel="noopener">India.gov.in</a>
+          <a href="https://www.myscheme.gov.in/" target="_blank" rel="noopener">MyScheme</a>
+          <a href="https://www.maharashtra.gov.in/" target="_blank" rel="noopener">Maharashtra Govt.</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      © 2026 JanSetu AI. A social-impact project. Always verify eligibility and application details on official government portals.
+    </div>
+  </div>
+</footer>
+
+<button class="accessibility" id="accessibilityButton"
+        aria-label="Accessibility options" title="Increase text size">A</button>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+
+// Separate screens while keeping a single portable HTML file.
+const routeToScreen = {
+  home: 'home', categories: 'explore', schemes: 'explore',
+  eligibility: 'eligibility', assistant: 'assistant', updates: 'updates'
+};
+function showScreen() {
+  const route = location.hash.slice(1) || 'home';
+  const screen = routeToScreen[route] || 'home';
+  document.querySelectorAll('[data-screen]').forEach(section => {
+    section.hidden = section.dataset.screen !== screen;
+  });
+  document.querySelectorAll('#navLinks a').forEach(link => {
+    const active = routeToScreen[link.hash.slice(1)] === screen;
+    if (active) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  });
+  requestAnimationFrame(() => {
+    if (route === 'schemes') {
+      document.getElementById('schemes').scrollIntoView({block:'start', behavior:'instant'});
+    } else {
+      window.scrollTo({top:0, behavior:'instant'});
+    }
+  });
+}
+window.addEventListener('hashchange', showScreen);
+showScreen();
+
+// MOBILE NAVIGATION
+const menuToggle = document.getElementById('menuToggle');
+const navLinks = document.getElementById('navLinks');
+
+menuToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+  const open = navLinks.classList.contains('open');
+  menuToggle.textContent = open ? '✕' : '☰';
+  menuToggle.setAttribute('aria-expanded', String(open));
+});
+
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    menuToggle.textContent = '☰';
+    menuToggle.setAttribute('aria-expanded','false');
+  });
+});
+
+// TOAST MESSAGE
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.style.display = 'block';
+  setTimeout(() => toast.style.display = 'none', 2800);
+}
+
+// CATEGORY CLICK
+document.querySelectorAll('.category-card').forEach(card => {
+  card.setAttribute('role','button');
+  card.tabIndex = 0;
+  card.addEventListener('keydown', event => {
+    if (event.key === 'Enter' || event.key === ' ') { event.preventDefault(); card.click(); }
+  });
+  card.addEventListener('click', () => {
+    const category = card.dataset.category;
+    document.getElementById('schemeSearch').value = category;
+    if (location.hash === '#schemes') showScreen();
+    else location.hash = 'schemes';
+    filterSchemes();
+  });
+});
+
+// LIVE SCHEME DATABASE
+
+const schemeSearch = document.getElementById("schemeSearch");
+const schemeGrid = document.getElementById("schemeGrid");
+const noSchemes = document.getElementById("noSchemes");
+
+async function loadLiveSchemes() {
+
+    schemeGrid.replaceChildren();
+
+    noSchemes.textContent = "Loading government schemes...";
+    noSchemes.style.display = "block";
+
+    try {
+
+        const response = await fetch("/api/schemes");
+
+        if (!response.ok) {
+            throw new Error("Unable to load schemes");
+        }
+
+        const data = await response.json();
+
+        data.schemes.forEach(scheme => {
+
+            const card = document.createElement("article");
+            card.className = "scheme-card";
+
+            const category = document.createElement("span");
+            category.className = "scheme-label";
+            category.textContent = scheme.category;
+
+            const title = document.createElement("h3");
+            title.textContent = scheme.name;
+
+            const description = document.createElement("p");
+            description.textContent = scheme.description;
+
+            const benefits = document.createElement("p");
+            benefits.textContent = "Benefits: " + scheme.benefits;
+
+            const source = document.createElement("a");
+            source.href = scheme.official_url;
+            source.target = "_blank";
+            source.rel = "noopener noreferrer";
+            source.textContent = "Official Website ↗";
+
+            card.append(
+                category,
+                title,
+                description,
+                benefits,
+                source
+            );
+
+            schemeGrid.appendChild(card);
+
+        });
+
+        filterSchemes();
+
+    } catch (error) {
+
+        noSchemes.textContent =
+            "Unable to connect to the scheme database.";
+
+        noSchemes.style.display = "block";
+
+    }
+}
+
+
+function filterSchemes() {
+
+    let query = schemeSearch.value.toLowerCase().trim();
+
+    const aliases = {
+        students: "student",
+        farmers: "farmer",
+        "senior citizens": "senior citizen"
+    };
+
+    query = aliases[query] || query;
+
+    let visible = 0;
+
+    document.querySelectorAll(".scheme-card").forEach(card => {
+
+        const match = card.textContent.toLowerCase().includes(query);
+
+        card.style.display = match ? "" : "none";
+
+        if (match) {
+            visible++;
+        }
+
+    });
+
+    noSchemes.textContent = "No matching schemes found.";
+
+    noSchemes.style.display = visible ? "none" : "block";
+
+}
+
+schemeSearch.addEventListener("input", filterSchemes);
+
+loadLiveSchemes();
+
+
+// LIVE ELIGIBILITY ENGINE
+
+const eligibilityForm =
+    document.getElementById("eligibilityForm");
+
+const eligibilityResult =
+    document.getElementById("eligibilityResult");
+
+
+// LOAD AVAILABLE INTEREST CATEGORIES
+
+async function loadInterestCategories() {
+
+    try {
+
+        const response = await fetch("/api/schemes");
+
+        if (!response.ok) return;
+
+        const data = await response.json();
+
+        const categories = [...new Set(
+            data.schemes.map(scheme => scheme.category)
+        )].sort();
+
+        const select = document.getElementById("interest");
+
+        categories.forEach(category => {
+
+            const option = document.createElement("option");
+
+            option.value = category;
+            option.textContent = category;
+
+            select.appendChild(option);
+
+        });
+
+    } catch (error) {
+
+        console.error("Unable to load categories");
+
+    }
+
+}
+
+loadInterestCategories();
+
+
+// SUBMIT CITIZEN PROFILE
+
+eligibilityForm.addEventListener("submit", async function(event) {
+
+    event.preventDefault();
+
+    const income = document.getElementById("income").value;
+    const interest = document.getElementById("interest").value;
+
+    const profile = {
+
+        age: Number(document.getElementById("age").value),
+
+        state: document.getElementById("state").value,
+
+        occupation: document.getElementById("occupation").value,
+
+        income: income === "" ? null : Number(income),
+
+        interests: interest ? [interest] : []
+
+    };
+
+    const button = eligibilityForm.querySelector(
+        'button[type="submit"]'
+    );
+
+    button.disabled = true;
+
+    eligibilityResult.style.display = "block";
+
+    eligibilityResult.textContent = "Checking relevant schemes...";
+
+    try {
+
+        const response = await fetch("/api/eligibility", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify(profile)
+
+        });
+
+        if (!response.ok) {
+
+            throw new Error("Eligibility API error");
+
+        }
+
+        const data = await response.json();
+
+        eligibilityResult.replaceChildren();
+
+        if (!data.supported) {
+
+            eligibilityResult.textContent = data.message;
+
+            return;
+
+        }
+
+        const heading = document.createElement("h3");
+
+        heading.textContent =
+            data.total + " relevant schemes found";
+
+        eligibilityResult.appendChild(heading);
+
+        data.recommendations.forEach(scheme => {
+
+            const card = document.createElement("article");
+
+            card.className = "scheme-card";
+
+            const title = document.createElement("h3");
+
+            title.textContent = scheme.name;
+
+            const status = document.createElement("p");
+
+            status.textContent =
+                scheme.eligibility_result.status;
+
+            card.append(title, status);
+
+            for (const [label, items] of [
+
+                ["Passed conditions", scheme.eligibility_result.passed],
+
+                ["Failed conditions", scheme.eligibility_result.failed],
+
+                ["Pending verification", scheme.eligibility_result.pending]
+
+            ]) {
+
+                const paragraph = document.createElement("p");
+
+                paragraph.textContent =
+                    label + ": " + (items.join("; ") || "None");
+
+                card.appendChild(paragraph);
+
+            }
+
+            const source = document.createElement("a");
+
+            source.href = scheme.official_url;
+            source.target = "_blank";
+            source.rel = "noopener noreferrer";
+            source.textContent = "Official Website ↗";
+
+            card.appendChild(source);
+
+            eligibilityResult.appendChild(card);
+
+        });
+
+        const note = document.createElement("p");
+
+        note.textContent =
+            "Preliminary guidance only. Verify final eligibility with the official government authority.";
+
+        eligibilityResult.appendChild(note);
+
+    } catch (error) {
+
+        eligibilityResult.textContent =
+            "Unable to check eligibility. Please try again.";
+
+    } finally {
+
+        button.disabled = false;
+
+    }
+
+});
+
+// LIVE GEMINI AI CHATBOT
+
+const chatMessages = document.getElementById("chatMessages");
+const chatInput = document.getElementById("chatInput");
+const sendButton = document.getElementById("sendMessage");
+
+let chatHistory = [];
+let isGenerating = false;
+
+chatInput.maxLength = 1500;
+
+
+// DISPLAY CHAT MESSAGE
+
+function addMessage(text, type) {
+
+    const message = document.createElement("div");
+
+    message.className = "message " + type;
+    message.textContent = text;
+    message.style.whiteSpace = "pre-wrap";
+
+    chatMessages.appendChild(message);
+
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+    return message;
+
+}
+
+
+// SEND MESSAGE TO FASTAPI
+
+async function sendChat() {
+
+    const question = chatInput.value.trim();
+    const replyLanguage =
+    document.getElementById("languageSelect")?.value || "English";
+
+    if (!question || isGenerating) return;
+
+    isGenerating = true;
+    sendButton.disabled = true;
+
+    addMessage(question, "user-message");
+
+    chatInput.value = "";
+
+    const loadingMessage = addMessage(
+        "JanSetu AI is finding relevant schemes...",
+        "bot-message"
+    );
+
+    try {
+
+        const response = await fetch("/api/chat", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+
+                message: question,
+                language: replyLanguage,
+                history: chatHistory.slice(-12)
+
+            })
+
+        });
+
+        if (!response.ok) {
+
+            throw new Error("AI service unavailable");
+
+        }
+
+        const data = await response.json();
+
+        loadingMessage.remove();
+
+        const answerMessage = addMessage(data.answer, "bot-message");
+
+addAudioButton(answerMessage, data.answer, replyLanguage);
+
+        chatHistory.push({
+
+            role: "user",
+            content: question
+
+        });
+
+        chatHistory.push({
+
+            role: "assistant",
+            content: data.answer.slice(0, 6000)
+
+        });
+
+        chatHistory = chatHistory.slice(-12);
+
+    } catch (error) {
+
+        loadingMessage.remove();
+
+        addMessage(
+            "AI service unavailable. Please try again.",
+            "bot-message"
+        );
+
+    } finally {
+
+        isGenerating = false;
+        sendButton.disabled = false;
+        chatInput.focus();
+
+    }
+
+}
+// AUDIO RESPONSE
+
+function addAudioButton(messageElement, text, language) {
+
+    const button = document.createElement("button");
+
+    button.className = "btn btn-secondary";
+
+    button.textContent = "🔊 Listen";
+
+    button.style.marginTop = "10px";
+
+    const status = document.createElement("div");
+
+    status.setAttribute("role", "status");
+
+    let player = null;
+
+    button.addEventListener("click", async function() {
+
+        if (player) {
+
+            player.play().catch(() => {});
+
+            return;
+
+        }
+
+        button.disabled = true;
+
+        status.textContent = "Generating audio...";
+
+        try {
+
+            const response = await fetch("/api/tts", {
+
+                method: "POST",
+
+                headers: {
+                    "Content-Type": "application/json"
+                },
+
+                body: JSON.stringify({
+
+                    text: text.slice(0, 6000),
+
+                    language: language
+
+                })
+
+            });
+
+            if (!response.ok) {
+
+                throw new Error("Audio unavailable");
+
+            }
+
+            const audioBlob = await response.blob();
+
+            player = document.createElement("audio");
+
+            player.controls = true;
+
+            player.src = URL.createObjectURL(audioBlob);
+
+            player.style.width = "100%";
+
+            messageElement.appendChild(player);
+
+            status.textContent = "";
+
+            player.play().catch(() => {});
+
+        } catch (error) {
+
+            status.textContent = "Unable to generate audio. Try again.";
+
+        } finally {
+
+            button.disabled = false;
+
+        }
+
+    });
+
+    messageElement.append(button, status);
+
+}
+
+// SEND BUTTON
+
+sendButton.addEventListener("click", sendChat);
+
+
+// ENTER KEY
+
+chatInput.addEventListener("keydown", event => {
+
+    if (event.key === "Enter") {
+
+        event.preventDefault();
+
+        sendChat();
+
+    }
+
+});
+// LIVE GEMINI VOICE INPUT
+
+const voiceButton = document.getElementById("voiceButton");
+
+let micRecorder = null;
+let recordingTimer = null;
+
+
+// CONVERT BROWSER AUDIO TO WAV
+
+function convertToWav(audioBuffer) {
+
+    const samples = audioBuffer.getChannelData(0);
+
+    const buffer = new ArrayBuffer(
+        44 + samples.length * 2
+    );
+
+    const view = new DataView(buffer);
+
+    function writeText(offset, text) {
+
+        for (let i = 0; i < text.length; i++) {
+
+            view.setUint8(offset + i, text.charCodeAt(i));
+
+        }
+
+    }
+
+    writeText(0, "RIFF");
+
+    view.setUint32(
+        4,
+        36 + samples.length * 2,
+        true
+    );
+
+    writeText(8, "WAVE");
+    writeText(12, "fmt ");
+
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+
+    view.setUint32(24, audioBuffer.sampleRate, true);
+    view.setUint32(28, audioBuffer.sampleRate * 2, true);
+
+    view.setUint16(32, 2, true);
+    view.setUint16(34, 16, true);
+
+    writeText(36, "data");
+
+    view.setUint32(40, samples.length * 2, true);
+
+    for (let i = 0; i < samples.length; i++) {
+
+        const sample = Math.max(
+            -1,
+            Math.min(1, samples[i])
+        );
+
+        view.setInt16(
+            44 + i * 2,
+            sample < 0 ? sample * 32768 : sample * 32767,
+            true
+        );
+
+    }
+
+    return new Blob([buffer], {
+        type: "audio/wav"
+    });
+
+}
+
+
+// MICROPHONE BUTTON
+
+voiceButton.addEventListener("click", async () => {
+
+    if (micRecorder && micRecorder.state === "recording") {
+
+        micRecorder.stop();
+
+        return;
+
+    }
+
+    if (!navigator.mediaDevices || !window.MediaRecorder) {
+
+        showToast("Recording is not supported in this browser.");
+
+        return;
+
+    }
+
+    voiceButton.disabled = true;
+
+    let stream;
+    let audioContext;
+
+    try {
+
+        audioContext = new AudioContext();
+
+        stream = await navigator.mediaDevices.getUserMedia({
+            audio: true
+        });
+
+        const language =
+            document.getElementById("languageSelect")?.value ||
+            "English";
+
+        const chunks = [];
+
+        micRecorder = new MediaRecorder(stream);
+
+        micRecorder.ondataavailable = event => {
+
+            if (event.data.size > 0) {
+                chunks.push(event.data);
+            }
+
+        };
+
+        micRecorder.onstop = async () => {
+
+            clearTimeout(recordingTimer);
+
+            stream.getTracks().forEach(track => track.stop());
+
+            voiceButton.disabled = true;
+
+            voiceButton.textContent = "⌛";
+
+            showToast("Converting speech to text...");
+
+            try {
+
+                const recordedAudio = new Blob(chunks, {
+                    type: micRecorder.mimeType
+                });
+
+                const decodedAudio =
+                    await audioContext.decodeAudioData(
+                        await recordedAudio.arrayBuffer()
+                    );
+
+                const wavAudio = convertToWav(decodedAudio);
+
+                const response = await fetch(
+
+                    "/api/stt?language=" +
+                    encodeURIComponent(language),
+
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type": "audio/wav"
+                        },
+
+                        body: wavAudio
+                    }
+
+                );
+
+                if (!response.ok) {
+
+                    throw new Error("Voice service unavailable");
+
+                }
+
+                const data = await response.json();
+
+                chatInput.value = data.transcript.slice(0, 1500);
+
+                chatInput.focus();
+
+            } catch (error) {
+
+                showToast("Voice input failed. Please try again.");
+
+            } finally {
+
+                voiceButton.textContent = "🎤";
+
+                voiceButton.disabled = false;
+
+                micRecorder = null;
+
+                await audioContext.close();
+
+            }
+
+        };
+
+        micRecorder.start();
+
+        voiceButton.textContent = "⏹ Stop";
+
+        voiceButton.disabled = false;
+
+        showToast("Recording — click Stop when finished.");
+
+        recordingTimer = setTimeout(() => {
+
+            if (micRecorder?.state === "recording") {
+
+                micRecorder.stop();
+
+            }
+
+        }, 20000);
+
+    } catch (error) {
+
+        if (stream) {
+            stream.getTracks().forEach(track => track.stop());
+        }
+
+        if (audioContext) {
+
+            await audioContext.close().catch(() => {});
+
+        }
+
+        voiceButton.textContent = "🎤";
+
+        voiceButton.disabled = false;
+
+        showToast("Please allow microphone access.");
+
+    }
+
+});
+
+// ACCESSIBILITY TEXT SIZE
+let largeText = false;
+
+document.getElementById('accessibilityButton').addEventListener('click', () => {
+  largeText = !largeText;
+  document.body.classList.toggle('large-text', largeText);
+  showToast(largeText ? 'Larger text enabled' : 'Normal text enabled');
+});
+</script>
+<script src="jansetu-i18n.js"></script>
+</body>
+</html>

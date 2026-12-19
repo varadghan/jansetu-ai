@@ -1,0 +1,266 @@
+import json
+from pathlib import Path
+from typing import Literal
+
+from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
+from pydantic import BaseModel, Field
+
+app = FastAPI(title="JanSetu AI API")
+
+BASE_DIR = Path(__file__).resolve().parent
+
+
+# HEALTH CHECK
+
+@app.get("/api/health")
+def health_check():
+
+    return {
+        "project": "JanSetu AI",
+        "status": "Backend server is running"
+    }
+
+
+# SCHEME DATABASE
+
+@app.get("/api/schemes")
+def get_schemes():
+
+    file_path = BASE_DIR / "data" / "schemes.json"
+
+    with open(file_path, "r", encoding="utf-8") as file:
+        schemes = json.load(file)
+
+    return {
+        "total": len(schemes),
+        "schemes": schemes
+    }
+
+
+# CHATBOT REQUEST
+
+class ChatMessage(BaseModel):
+
+    role: Literal["user", "assistant"]
+    content: str = Field(max_length=6000)
+
+
+class ChatRequest(BaseModel):
+
+    message: str = Field(min_length=1, max_length=1500)
+
+    language: Literal[
+        "English",
+        "Hindi",
+        "Marathi"
+    ] = "English"
+
+    history: list[ChatMessage] = Field(
+        default_factory=list,
+        max_length=12
+    )
+
+
+# GEMINI AI CHATBOT
+
+@app.post("/api/chat")
+def chatbot(request: ChatRequest):
+
+    try:
+
+        from src.chatbot import chat_general
+
+        history = [
+            message.model_dump()
+            for message in request.history
+        ]
+
+        answer = chat_general(
+            request.message,
+            request.language,
+            history
+        )
+
+        return {
+            "answer": answer
+        }
+
+    except Exception:
+
+        raise HTTPException(
+            status_code=503,
+            detail="AI service unavailable. Please try again."
+        )
+
+# ELIGIBILITY REQUEST
+
+class EligibilityRequest(BaseModel):
+
+    age: int = Field(ge=1, le=120)
+
+    income: int | None = Field(
+        default=None,
+        ge=0
+    )
+
+    state: str
+
+    occupation: str
+
+    interests: list[str] = Field(
+        default_factory=list,
+        max_length=15
+    )
+
+
+# ELIGIBILITY API
+
+@app.post("/api/eligibility")
+def eligibility(request: EligibilityRequest):
+
+    from src.matcher import recommend_schemes
+
+    if request.state != "Maharashtra":
+
+        return {
+            "supported": False,
+            "total": 0,
+            "recommendations": [],
+            "message": "Currently supporting Maharashtra only."
+        }
+
+    profile = request.model_dump()
+
+    recommendations = recommend_schemes(profile)
+
+    return {
+        "supported": True,
+        "total": len(recommendations),
+        "recommendations": recommendations
+    }
+
+# TEXT TO SPEECH REQUEST
+
+class TTSRequest(BaseModel):
+
+    text: str = Field(
+        min_length=1,
+        max_length=6000
+    )
+
+    language: Literal[
+        "English",
+        "Hindi",
+        "Marathi"
+    ] = "English"
+
+
+# TEXT TO SPEECH API
+
+@app.post("/api/tts")
+def generate_audio(request: TTSRequest):
+
+    from fastapi.responses import Response
+    from src.tts_helper import text_to_speech
+
+    try:
+
+        audio = text_to_speech(
+            request.text,
+            request.language
+        )
+
+        return Response(
+            content=audio,
+            media_type="audio/mpeg"
+        )
+
+    except ValueError:
+
+        raise HTTPException(
+            status_code=400,
+            detail="No readable text available."
+        )
+
+    except Exception:
+
+        raise HTTPException(
+            status_code=503,
+            detail="Audio service unavailable."
+        )
+# SPEECH TO TEXT API
+
+from fastapi import Request
+
+
+@app.post("/api/stt")
+async def transcribe_audio(
+    request: Request,
+    language: Literal["English", "Hindi", "Marathi"] = "English"
+):
+
+    from src.voice_helper import speech_to_text
+    from starlette.concurrency import run_in_threadpool
+
+    audio = bytearray()
+
+    async for chunk in request.stream():
+
+        audio.extend(chunk)
+
+        if len(audio) > 5 * 1024 * 1024:
+
+            raise HTTPException(
+                status_code=413,
+                detail="Audio recording is too large."
+            )
+
+    if (
+        len(audio) < 12
+        or audio[:4] != b"RIFF"
+        or audio[8:12] != b"WAVE"
+    ):
+
+        raise HTTPException(
+            status_code=400,
+            detail="Please provide WAV audio."
+        )
+
+    try:
+
+        transcript = await run_in_threadpool(
+            speech_to_text,
+            bytes(audio),
+            language
+        )
+
+        return {
+            "transcript": transcript
+        }
+
+    except ValueError:
+
+        raise HTTPException(
+            status_code=400,
+            detail="No clear speech detected."
+        )
+
+    except Exception:
+
+        raise HTTPException(
+            status_code=503,
+            detail="Voice service unavailable."
+        )
+
+
+# FRONTEND CONNECTION
+
+app.mount(
+    "/",
+    StaticFiles(
+        directory=BASE_DIR / "frontend",
+        html=True
+    ),
+    name="frontend"
+)
