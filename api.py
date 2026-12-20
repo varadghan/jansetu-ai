@@ -7,6 +7,10 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 app = FastAPI(title="JanSetu AI API")
+
+from src.public_guard import PublicUsageGuard
+
+app.add_middleware(PublicUsageGuard)
 # DEMO ACCESS PROTECTION
 
 import os
@@ -16,9 +20,12 @@ import secrets
 from fastapi import Request
 from fastapi.responses import Response
 
-
 @app.middleware("http")
 async def protect_demo(request: Request, call_next):
+        
+    if os.getenv("JANSETU_PUBLIC_ACCESS") == "1":
+
+        return await call_next(request)
 
     protected = (
         os.getenv("RENDER") == "true"
