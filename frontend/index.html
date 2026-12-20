@@ -835,7 +835,7 @@ footer h3 {
 .category-card:focus-visible { border-color: var(--green); }
 body { min-height: 100vh; display: flex; flex-direction: column; }
 main { flex: 1; }
-@media(max-width: 1100px) {
+@media(max-width: 1250px) {
   .nav-links {
     display: none; position: absolute; top: 76px; left: 0; right: 0;
     background: white; padding: 22px 5%; flex-direction: column;
@@ -880,6 +880,7 @@ main { flex: 1; }
       <a href="#categories">Explore Schemes</a>
       <a href="#eligibility">Eligibility</a>
       <a href="#assistant">AI Assistant</a>
+      <a href="#saved">Saved Schemes</a>
       <a href="#updates">Updates</a>
     </nav>
 
@@ -900,7 +901,7 @@ main { flex: 1; }
 </header>
 
 <main id="main-content">
-<div class="container demo-notice" role="note">Frontend preview • Sample data and demo assistant. Live Python/Gemini integration is pending.</div>
+<div class="container demo-notice" role="note">Maharashtra-focused student prototype. Verify final eligibility on official government portals. • Sample data and demo assistant. Live Python/Gemini integration is pending.</div>
 
 <!-- HERO -->
 <section class="hero" id="home" data-screen="home">
@@ -1082,7 +1083,7 @@ main { flex: 1; }
 
       <div class="result" id="eligibilityResult" role="status"></div>
       <p style="font-size:12px;color:#667788;margin-top:15px;">
-        Demo only: final eligibility depends on the official scheme rules and verification.
+        Preliminary eligibility guidance. Final eligibility depends on official government rules and verification.
       </p>
     </div>
   </div>
@@ -1167,7 +1168,7 @@ main { flex: 1; }
         <div class="chat-avatar">J</div>
         <div>
           <strong>JanSetu AI Assistant</strong><br>
-          <small>● Demo assistant</small>
+          <small>AI-powered assistant</small>
         </div>
       </div>
 
@@ -1188,7 +1189,7 @@ main { flex: 1; }
       </div>
     </div>
     <p style="text-align:center;color:#D9E8E8;font-size:12px;margin-top:15px;">
-      Demo interface. Connect this chat to your existing AI backend for real answers.
+      Questions and recent conversation are sent to Gemini AI. Do not share sensitive personal information.
     </p>
   </div>
 </section>
@@ -1325,6 +1326,40 @@ main { flex: 1; }
     <a href="#categories" class="btn btn-primary">Explore Schemes Now →</a>
   </div>
 </section>
+<!-- SAVED SCHEMES DASHBOARD -->
+
+<section id="saved" data-screen="saved">
+
+  <div class="container">
+
+    <div class="section-heading">
+
+      <h2>My Saved Schemes</h2>
+
+      <p>
+        View the government schemes you have bookmarked.
+      </p>
+
+    </div>
+
+    <div class="scheme-grid" id="savedSchemeGrid"></div>
+
+    <p id="emptySavedSchemes"
+       style="text-align:center;padding:30px;">
+
+      You have not saved any schemes yet.
+
+    </p>
+
+    <p style="text-align:center;font-size:13px;">
+
+      Saved schemes are stored in this browser only.
+
+    </p>
+
+  </div>
+
+</section>
 
 </main>
 
@@ -1375,8 +1410,21 @@ main { flex: 1; }
 
 // Separate screens while keeping a single portable HTML file.
 const routeToScreen = {
-  home: 'home', categories: 'explore', schemes: 'explore',
-  eligibility: 'eligibility', assistant: 'assistant', updates: 'updates'
+
+    home: "home",
+
+    categories: "explore",
+
+    schemes: "explore",
+
+    eligibility: "eligibility",
+
+    assistant: "assistant",
+
+    updates: "updates",
+
+    saved: "saved"
+
 };
 function showScreen() {
   const route = location.hash.slice(1) || 'home';
@@ -1442,6 +1490,176 @@ document.querySelectorAll('.category-card').forEach(card => {
     filterSchemes();
   });
 });
+// SAVED SCHEMES SYSTEM
+
+let savedSchemeIds = new Set();
+
+try {
+
+    savedSchemeIds = new Set(
+        JSON.parse(localStorage.getItem("jansetuSavedSchemes") || "[]")
+        .map(String)
+    );
+
+} catch (error) {
+
+    savedSchemeIds = new Set();
+
+}
+
+const savedSchemeRecords = new Map();
+
+
+function toggleSavedScheme(id) {
+
+    id = String(id);
+
+    if (savedSchemeIds.has(id)) {
+
+        savedSchemeIds.delete(id);
+
+    } else {
+
+        savedSchemeIds.add(id);
+
+    }
+
+    try {
+
+        localStorage.setItem(
+            "jansetuSavedSchemes",
+            JSON.stringify([...savedSchemeIds])
+        );
+
+    } catch (error) {
+
+        showToast("Saved for this session only.");
+
+    }
+
+    document.querySelectorAll("[data-bookmark-id]").forEach(button => {
+
+        const saved = savedSchemeIds.has(
+            button.dataset.bookmarkId
+        );
+
+        button.textContent = saved
+            ? "★ Saved"
+            : "☆ Save Scheme";
+
+        button.setAttribute("aria-pressed", String(saved));
+
+    });
+
+    renderSavedDashboard();
+
+}
+
+
+function addSaveButton(card, scheme) {
+
+    const id = String(scheme.id);
+
+    savedSchemeRecords.set(id, scheme);
+
+    const button = document.createElement("button");
+
+    button.className = "btn btn-secondary";
+
+    button.dataset.bookmarkId = id;
+
+    button.style.marginTop = "10px";
+
+    const saved = savedSchemeIds.has(id);
+
+    button.textContent = saved
+        ? "★ Saved"
+        : "☆ Save Scheme";
+
+    button.setAttribute("aria-pressed", String(saved));
+
+    button.addEventListener("click", () => {
+
+        toggleSavedScheme(id);
+
+    });
+
+    card.appendChild(button);
+
+    renderSavedDashboard();
+
+}
+
+
+function renderSavedDashboard() {
+
+    const grid = document.getElementById("savedSchemeGrid");
+
+    const empty = document.getElementById("emptySavedSchemes");
+
+    if (!grid || !empty) return;
+
+    grid.replaceChildren();
+
+    let count = 0;
+
+    savedSchemeIds.forEach(id => {
+
+        const scheme = savedSchemeRecords.get(id);
+
+        if (!scheme) return;
+
+        count++;
+
+        const card = document.createElement("article");
+
+        card.className = "scheme-card";
+
+        const title = document.createElement("h3");
+
+        title.textContent = scheme.name;
+
+        const benefits = document.createElement("p");
+
+        benefits.textContent = scheme.benefits;
+
+        const remove = document.createElement("button");
+
+        remove.className = "btn btn-secondary";
+
+        remove.textContent = "Remove Scheme";
+
+        remove.addEventListener("click", () => {
+
+            toggleSavedScheme(id);
+
+        });
+
+        const view = document.createElement("button");
+
+        view.className = "btn btn-primary";
+
+        view.textContent = "View Details";
+
+        view.addEventListener("click", () => {
+
+            schemeSearch.value = scheme.name;
+
+            location.hash = "schemes";
+
+            filterSchemes();
+
+        });
+
+        card.append(title, benefits, view, remove);
+
+        grid.appendChild(card);
+
+    });
+
+    empty.style.display = count ? "none" : "block";
+
+}
 
 // LIVE SCHEME DATABASE
 
@@ -1497,9 +1715,207 @@ async function loadLiveSchemes() {
                 benefits,
                 source
             );
+// SCHEME DETAILS AND DOCUMENT CHECKLIST
+
+const details = document.createElement("details");
+
+details.style.marginTop = "12px";
+
+const summary = document.createElement("summary");
+
+summary.textContent = "View Details & Required Documents";
+
+summary.style.cursor = "pointer";
+
+details.appendChild(summary);
+
+
+// ELIGIBILITY CONDITIONS
+
+const eligibilityTitle = document.createElement("h4");
+
+eligibilityTitle.textContent = "Eligibility Conditions";
+
+details.appendChild(eligibilityTitle);
+
+const eligibilityList = document.createElement("ul");
+
+(scheme.eligibility || []).forEach(condition => {
+
+    const item = document.createElement("li");
+
+    item.textContent = condition;
+
+    eligibilityList.appendChild(item);
+
+});
+
+details.appendChild(eligibilityList);
+
+
+// DOCUMENT CHECKLIST
+
+const documentTitle = document.createElement("h4");
+
+documentTitle.textContent = "Required Documents";
+
+details.appendChild(documentTitle);
+
+(scheme.documents || []).forEach(documentName => {
+
+    const label = document.createElement("label");
+
+    label.style.display = "block";
+    label.style.marginBottom = "8px";
+
+    const checkbox = document.createElement("input");
+
+    checkbox.type = "checkbox";
+
+    label.append(
+        checkbox,
+        document.createTextNode(" " + documentName)
+    );
+
+    details.appendChild(label);
+
+});
+
+
+// APPLICATION GUIDANCE
+
+const guidance = document.createElement("p");
+
+guidance.textContent =
+    "Check the official eligibility rules, prepare the required documents and follow the instructions on the official portal.";
+
+details.appendChild(guidance);
+
+
+// OFFICIAL APPLICATION LINK
+
+if (scheme.application_url) {
+
+    const applicationLink = document.createElement("a");
+
+    applicationLink.href = scheme.application_url;
+
+    applicationLink.target = "_blank";
+
+    applicationLink.rel = "noopener noreferrer";
+
+    applicationLink.textContent = "Official Application Portal ↗";
+
+    details.appendChild(applicationLink);
+
+}
+
+const warning = document.createElement("p");
+
+warning.textContent =
+    "Verify the latest requirements with the official government authority.";
+
+details.appendChild(warning);
+// DOWNLOAD PDF CHECKLIST
+
+const downloadButton = document.createElement("button");
+
+downloadButton.className = "btn btn-secondary";
+
+downloadButton.textContent = "📄 Download PDF Checklist";
+
+downloadButton.style.marginTop = "10px";
+
+downloadButton.addEventListener("click", async () => {
+
+    const checkboxes = details.querySelectorAll(
+        'input[type="checkbox"]'
+    );
+
+    const checkedDocuments = [];
+
+    checkboxes.forEach((checkbox, index) => {
+
+        if (checkbox.checked) {
+
+            checkedDocuments.push(index);
+
+        }
+
+    });
+
+    downloadButton.disabled = true;
+
+    downloadButton.textContent = "Generating PDF...";
+
+    try {
+
+        const response = await fetch("/api/checklist-pdf", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+
+                scheme_id: scheme.id,
+
+                checked_documents: checkedDocuments
+
+            })
+
+        });
+
+        if (!response.ok) {
+
+            throw new Error("PDF generation failed");
+
+        }
+
+        const pdf = await response.blob();
+
+        const url = URL.createObjectURL(pdf);
+
+        const link = document.createElement("a");
+
+        link.href = url;
+
+        link.download = scheme.name.replace(
+            /[^a-zA-Z0-9]+/g,
+            "_"
+        ) + "_Checklist.pdf";
+
+        document.body.appendChild(link);
+
+        link.click();
+
+        link.remove();
+
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+    } catch (error) {
+
+        alert("Unable to generate PDF. Please try again.");
+
+    } finally {
+
+        downloadButton.disabled = false;
+
+        downloadButton.textContent = "📄 Download PDF Checklist";
+
+    }
+
+});
+
+details.appendChild(downloadButton);
+
+card.appendChild(details);
+
+            addSaveButton(card, scheme);   
 
             schemeGrid.appendChild(card);
-
         });
 
         filterSchemes();

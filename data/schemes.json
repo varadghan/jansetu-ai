@@ -67,7 +67,7 @@
         "description": "Monthly pension assistance for eligible elderly citizens.",
         "benefits": "Monthly financial assistance according to government rules.",
         "eligibility": [
-            "Maharashtra department lists age 65 years and above",
+            "National pension age starts at 60; Maharashtra department lists 65 years and above. Verify local eligibility",
             "Applicant must be on the BPL list",
             "Confirm applicable pension rules with the local authority"
         ],
@@ -114,7 +114,7 @@
             "Eligible Scheduled Caste student",
             "Maharashtra residence",
             "Post-matric education",
-            "Check applicable family income limit and other rules"
+            "Annual parental or guardian income up to Rs. 2.5 lakh; other official conditions apply"
         ],
         "documents": [
             "Check caste certificate requirements",
@@ -300,7 +300,7 @@
         "benefits": "Insurance protection against covered accidental death and disability.",
         "eligibility": [
             "Eligible account holder",
-            "Must satisfy current age and enrolment conditions",
+            "Enrolment age between 18 and 70 years",
             "Applicable premium payment and policy rules"
         ],
         "documents": [

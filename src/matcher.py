@@ -71,7 +71,7 @@ def recommend_schemes(profile):
 
         categories.add(occupation)
 
-    if age is not None and age >= 65:
+    if age is not None and age >= 60:
 
         categories.add("Senior Citizen")
 

@@ -72,6 +72,18 @@ def check_eligibility(scheme, profile):
         )
 
 
+
+    # Post-Matric Scholarship income condition
+
+    if scheme_id == 6:
+
+        check(
+            None if income is None else income <= 250000,
+            "Annual parental or guardian income up to Rs. 2.5 lakh"
+        )
+
+
+
     # Freeship income condition
 
     if scheme_id == 7:
@@ -82,14 +94,28 @@ def check_eligibility(scheme, profile):
         )
 
 
-    # Old Age Pension
+      # Old Age Pension
 
     if scheme_id == 4:
 
-        check(
-            None if age is None else age >= 65,
-            "Age 65 years or above"
-        )
+        if age is None:
+
+            pending.append("Age verification required")
+
+        elif age < 60:
+
+            failed.append("Minimum national pension age is 60")
+
+        elif age < 65:
+
+            pending.append(
+                "National pension age starts at 60, but "
+                "Maharashtra lists 65. Verify with local authority."
+            )
+
+        else:
+
+            passed.append("Age 65 years or above")
 
         pending.append("BPL and pension eligibility rules")
 
@@ -162,6 +188,18 @@ def check_eligibility(scheme, profile):
 
         pending.append("Bank account and premium requirements")
 
+    # Pradhan Mantri Suraksha Bima Yojana
+
+    if scheme_id == 15:
+
+        check(
+            None if age is None else 18 <= age <= 70,
+            "Enrolment age between 18 and 70 years"
+        )
+
+        pending.append(
+            "Bank account, enrolment and auto-debit conditions"
+        )
 
     # Additional conditions
 
@@ -175,6 +213,10 @@ def check_eligibility(scheme, profile):
     if failed:
 
         status = "Does not match selected conditions"
+        
+    elif scheme_id == 4 and age is not None and 60 <= age < 65:
+
+        status = "More information required"
 
     elif passed:
 

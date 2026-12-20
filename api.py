@@ -253,6 +253,71 @@ async def transcribe_audio(
             detail="Voice service unavailable."
         )
 
+# PDF CHECKLIST REQUEST
+
+class ChecklistRequest(BaseModel):
+
+    scheme_id: int
+
+    checked_documents: list[int] = Field(
+        default_factory=list,
+        max_length=100
+    )
+
+
+# PDF DOWNLOAD API
+
+@app.post("/api/checklist-pdf")
+def download_checklist(request: ChecklistRequest):
+
+    from src.checklist_pdf import create_checklist_pdf
+    from fastapi.responses import Response
+
+    schemes = get_schemes()["schemes"]
+
+    scheme = next(
+        (
+            item for item in schemes
+            if item["id"] == request.scheme_id
+        ),
+        None
+    )
+
+    if scheme is None:
+
+        raise HTTPException(
+            status_code=404,
+            detail="Scheme not found"
+        )
+
+    if any(
+        index < 0 or index >= len(scheme.get("documents", []))
+        for index in request.checked_documents
+    ):
+
+        raise HTTPException(
+            status_code=400,
+            detail="Invalid document selection"
+        )
+
+    pdf_data = create_checklist_pdf(
+        scheme,
+        request.checked_documents
+    )
+
+    return Response(
+
+        content=pdf_data,
+
+        media_type="application/pdf",
+
+        headers={
+            "Content-Disposition":
+            'attachment; filename="JanSetu_AI_Checklist.pdf"'
+        }
+
+    )
+
 
 # FRONTEND CONNECTION
 
