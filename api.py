@@ -7,6 +7,74 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 
 app = FastAPI(title="JanSetu AI API")
+# DEMO ACCESS PROTECTION
+
+import os
+import base64
+import secrets
+
+from fastapi import Request
+from fastapi.responses import Response
+
+
+@app.middleware("http")
+async def protect_demo(request: Request, call_next):
+
+    protected = (
+        os.getenv("RENDER") == "true"
+        or os.getenv("DEMO_ACCESS_REQUIRED") == "1"
+    )
+
+    if not protected:
+        return await call_next(request)
+
+    username = os.getenv("DEMO_USERNAME")
+    password = os.getenv("DEMO_PASSWORD")
+
+    if not username or not password:
+        return Response(
+            "Demo access is not configured.",
+            status_code=503
+        )
+
+    authorization = request.headers.get(
+        "Authorization", ""
+    )
+
+    try:
+        scheme, encoded = authorization.split(" ", 1)
+
+        if scheme.lower() == "basic":
+
+            decoded = base64.b64decode(
+                encoded,
+                validate=True
+            )
+
+            user, separator, pwd = decoded.partition(b":")
+
+            user_valid = secrets.compare_digest(
+                user, username.encode("utf-8")
+            )
+
+            password_valid = secrets.compare_digest(
+                pwd, password.encode("utf-8")
+            )
+
+            if separator and user_valid and password_valid:
+                return await call_next(request)
+
+    except ValueError:
+        pass
+
+    return Response(
+        "Authentication required.",
+        status_code=401,
+        headers={
+            "WWW-Authenticate": 'Basic realm="JanSetu AI Demo"',
+            "Cache-Control": "no-store"
+        }
+    )
 
 BASE_DIR = Path(__file__).resolve().parent
 
