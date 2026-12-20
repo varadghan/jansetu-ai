@@ -859,6 +859,7 @@ main { flex: 1; }
 }
 
 </style>
+<link rel="stylesheet" href="premium.css">
 </head>
 
 <body>
@@ -2212,6 +2213,8 @@ async function sendChat() {
     );
 
     try {
+      
+        loadingMessage?.classList?.add("js-loading");
 
         const response = await fetch("/api/chat", {
 

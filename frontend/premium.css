@@ -1,0 +1,1013 @@
+/* DAY 7.1 - PREMIUM DESIGN SYSTEM */
+
+:root {
+    --js-primary: #0C826F;
+    --js-navy: #103B50;
+    --js-accent: #FFAD32;
+    --js-background: #F5F8FA;
+    --js-white: #FFFFFF;
+
+    --js-radius: 18px;
+
+    --js-shadow:
+        0 6px 20px rgba(16, 59, 80, 0.08);
+
+    --js-hover-shadow:
+        0 14px 35px rgba(16, 59, 80, 0.15);
+
+    --js-transition: 250ms ease;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--js-primary);
+    outline-offset: 3px;
+}
+
+::selection {
+    background: #CDEDE5;
+    color: var(--js-navy);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+
+/* DAY 7.2 - HOMEPAGE ANIMATIONS */
+
+@keyframes jsHeroEntrance {
+
+    from {
+        opacity: 0;
+        translate: 0 24px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+.hero-art {
+
+    animation: jsHeroEntrance 850ms ease-out both;
+
+    transition:
+        translate 400ms ease,
+        filter 400ms ease;
+}
+
+.hero-art img {
+
+    border-radius: 24px;
+
+    box-shadow:
+        0 18px 50px rgba(16, 59, 80, 0.12);
+}
+
+@media (hover: hover) {
+
+    .hero-art:hover {
+
+        translate: 0 -8px;
+
+        filter: brightness(1.02);
+    }
+}
+
+/* Logo animation */
+
+.brand-mark {
+
+    transition: scale 250ms ease;
+}
+
+@media (hover: hover) {
+
+    .brand-mark:hover {
+
+        scale: 1.04;
+    }
+}
+
+/* Accessible motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .hero-art,
+    .brand-mark {
+
+        animation: none;
+        transition: none;
+        translate: none;
+        scale: 1;
+    }
+}
+
+/* DAY 7.3 - PREMIUM SCHEME CARDS */
+
+.scheme-card {
+
+    position: relative;
+
+    background-color: var(--js-white);
+
+    border: 1px solid #DCE7E8;
+
+    border-radius: var(--js-radius);
+
+    box-shadow: var(--js-shadow);
+
+    transition:
+        translate var(--js-transition),
+        box-shadow var(--js-transition),
+        border-color var(--js-transition);
+}
+
+@media (hover: hover) {
+
+    .scheme-card:hover {
+
+        translate: 0 -6px;
+
+        border-color: var(--js-primary);
+
+        box-shadow: var(--js-hover-shadow);
+    }
+}
+
+.scheme-card:focus-within {
+
+    border-color: var(--js-primary);
+
+    box-shadow: var(--js-hover-shadow);
+}
+
+.scheme-card button {
+
+    transition:
+        background-color 200ms ease,
+        scale 200ms ease;
+}
+
+.scheme-card button:active:not(:disabled) {
+
+    scale: 0.97;
+}
+
+@media (max-width: 600px) {
+
+    .scheme-card {
+
+        border-radius: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .scheme-card,
+    .scheme-card button {
+
+        transition: none;
+        translate: none;
+        scale: 1;
+    }
+}
+/* PREMIUM CATEGORY BOXES */
+
+.category-card {
+
+    --card-tint: #E8F5F1;
+
+    background: linear-gradient(
+        145deg,
+        var(--card-tint),
+        #FFFFFF 85%
+    );
+
+    border: 1px solid #DCE7E8;
+    border-radius: 22px;
+    padding: 32px 20px;
+
+    box-shadow: 0 5px 18px rgba(16, 59, 80, 0.06);
+
+    transition:
+        translate 300ms ease,
+        box-shadow 300ms ease,
+        border-color 300ms ease;
+
+    animation: jsCategoryEntrance 600ms ease both;
+}
+
+/* Individual category colours */
+
+.category-card:nth-child(1) {
+    --card-tint: #EEE8FF;
+}
+
+.category-card:nth-child(2) {
+    --card-tint: #E4F5E5;
+}
+
+.category-card:nth-child(3) {
+    --card-tint: #FCE7EF;
+}
+
+.category-card:nth-child(4) {
+    --card-tint: #FFF0DC;
+}
+
+.category-card:nth-child(5) {
+    --card-tint: #E5EFFF;
+}
+
+.category-card:nth-child(6) {
+    --card-tint: #DFF5F3;
+}
+
+.category-card:nth-child(7) {
+    --card-tint: #FFF4D6;
+}
+
+.category-card:nth-child(8) {
+    --card-tint: #F1E6FA;
+}
+
+/* Interactive hover animation */
+
+@media (hover: hover) {
+
+    .category-card:hover {
+
+        translate: 0 -8px;
+
+        border-color: #0C826F;
+
+        box-shadow:
+            0 18px 35px rgba(16, 59, 80, 0.14);
+    }
+
+    .category-card:hover .category-icon {
+
+        scale: 1.10;
+    }
+}
+
+.category-card:focus-within {
+
+    border-color: #0C826F;
+
+    box-shadow:
+        0 18px 35px rgba(16, 59, 80, 0.14);
+}
+
+/* Premium icon background */
+
+.category-icon {
+
+    background: rgba(255, 255, 255, 0.8);
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 5px 15px rgba(16, 59, 80, 0.08);
+
+    transition: scale 300ms ease;
+}
+
+/* Entrance animation */
+
+@keyframes jsCategoryEntrance {
+
+    from {
+
+        opacity: 0;
+        translate: 0 20px;
+    }
+
+    to {
+
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+/* Staggered animation */
+
+.category-card:nth-child(2) {
+    animation-delay: 80ms;
+}
+
+.category-card:nth-child(3) {
+    animation-delay: 160ms;
+}
+
+.category-card:nth-child(4) {
+    animation-delay: 240ms;
+}
+
+.category-card:nth-child(5) {
+    animation-delay: 320ms;
+}
+
+.category-card:nth-child(6) {
+    animation-delay: 400ms;
+}
+
+.category-card:nth-child(7) {
+    animation-delay: 480ms;
+}
+
+.category-card:nth-child(8) {
+    animation-delay: 560ms;
+}
+
+/* Accessibility support */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .category-card,
+    .category-icon {
+
+        animation: none;
+        transition: none;
+        translate: none;
+        scale: 1;
+    }
+}
+
+/* PREMIUM ABSTRACT SECTION BACKGROUNDS */
+
+/* Explore Schemes */
+
+#categories,
+#schemes {
+
+    --glow-one: #DCD9FF;
+    --glow-two: #C6EBFA;
+    --section-base: #F8FAFF;
+}
+
+/* Eligibility */
+
+#eligibility {
+
+    --glow-one: #C8F0DD;
+    --glow-two: #FFE5CC;
+    --section-base: #F7FCF8;
+}
+
+/* AI Assistant */
+
+#assistant,
+#chatbot {
+
+    --glow-one: #CDDFFF;
+    --glow-two: #E9D8FF;
+    --section-base: #F8F8FF;
+}
+
+/* Saved Schemes */
+
+#saved {
+
+    --glow-one: #FFF0C5;
+    --glow-two: #E1F3E8;
+    --section-base: #FFFCF5;
+}
+
+/* Abstract gradient backgrounds */
+
+:is(
+    #categories,
+    #schemes,
+    #eligibility,
+    #assistant,
+    #chatbot,
+    #saved
+) {
+
+    background-color: var(--section-base);
+
+    background-image:
+
+        radial-gradient(
+            ellipse at 10% 15%,
+            var(--glow-one),
+            transparent 50%
+        ),
+
+        radial-gradient(
+            ellipse at 90% 85%,
+            var(--glow-two),
+            transparent 50%
+        );
+
+    background-size: 135% 135%;
+
+    background-position: 50% 50%;
+}
+
+/* Smooth colour animation when section opens */
+
+:is(
+    #categories,
+    #schemes,
+    #eligibility,
+    #assistant,
+    #chatbot,
+    #saved
+):target {
+
+    animation: jsAbstractGlow 1.4s ease-out both;
+}
+
+@keyframes jsAbstractGlow {
+
+    from {
+
+        background-position: 0% 0%;
+    }
+
+    to {
+
+        background-position: 50% 50%;
+    }
+}
+
+/* Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    :is(
+        #categories,
+        #schemes,
+        #eligibility,
+        #assistant,
+        #chatbot,
+        #saved
+    ):target {
+
+        animation: none;
+    }
+}
+
+/* FIX AI SECTION HEADING COLOURS */
+
+:is(#assistant, #chatbot) :is(h1, h2) {
+
+    color: #103B50 !important;
+}
+
+:is(#assistant, #chatbot) :is(
+    .section-header p,
+    .section-heading p,
+    .section-head p,
+    h1 + p,
+    h2 + p
+) {
+
+    color: #40576C !important;
+}
+
+
+/* PREMIUM MOVING ABSTRACT BACKGROUND */
+
+:is(
+    #categories,
+    #schemes,
+    #eligibility,
+    #assistant,
+    #chatbot,
+    #saved
+),
+
+:is(
+    #categories,
+    #schemes,
+    #eligibility,
+    #assistant,
+    #chatbot,
+    #saved
+):target {
+
+    background-size: 180% 180%, 170% 170%;
+
+    animation:
+        jsMovingAbstract 16s ease-in-out infinite alternate;
+}
+
+
+/* ABSTRACT COLOUR MOVEMENT */
+
+@keyframes jsMovingAbstract {
+
+    0% {
+        background-position: 0% 20%, 100% 80%;
+    }
+
+    25% {
+        background-position: 40% 0%, 60% 100%;
+    }
+
+    50% {
+        background-position: 100% 40%, 0% 60%;
+    }
+
+    75% {
+        background-position: 60% 100%, 40% 0%;
+    }
+
+    100% {
+        background-position: 0% 80%, 100% 20%;
+    }
+}
+
+
+/* AI ASSISTANT COLOUR PALETTE */
+
+#assistant,
+#chatbot {
+
+    --glow-one: #B9CFFF;
+    --glow-two: #E2C6FF;
+    --section-base: #F5F9FF;
+}
+
+
+/* PAUSE BACKGROUND WHILE INTERACTING WITH AI */
+
+:is(#assistant, #chatbot):focus-within {
+
+    animation-play-state: paused;
+}
+
+
+/* REDUCED MOTION ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    :is(
+        #categories,
+        #schemes,
+        #eligibility,
+        #assistant,
+        #chatbot,
+        #saved
+    ),
+
+    :is(
+        #categories,
+        #schemes,
+        #eligibility,
+        #assistant,
+        #chatbot,
+        #saved
+    ):target {
+
+        animation: none;
+    }
+}
+
+/* JANSETU AI - PREMIUM AURORA BACKGROUNDS */
+
+/* Home */
+
+#home {
+
+    --aurora-one: #B8E9D8;
+    --aurora-two: #FFE3A8;
+    --aurora-three: #D7EFFC;
+}
+
+/* Government Schemes */
+
+#categories,
+#schemes {
+
+    --aurora-one: #D5C5FF;
+    --aurora-two: #BDE5FF;
+    --aurora-three: #C5F4E4;
+}
+
+/* Eligibility */
+
+#eligibility {
+
+    --aurora-one: #B5EED5;
+    --aurora-two: #FFD6B6;
+    --aurora-three: #E0F3BE;
+}
+
+/* AI Assistant */
+
+#assistant,
+#chatbot {
+
+    --aurora-one: #B0CAFF;
+    --aurora-two: #DFC0FF;
+    --aurora-three: #B9F1EA;
+}
+
+/* Saved Schemes */
+
+#saved {
+
+    --aurora-one: #FFE2A9;
+    --aurora-two: #F5CBE2;
+    --aurora-three: #C8EAD9;
+}
+
+/* Aurora background design */
+
+:is(
+    #home,
+    #categories,
+    #schemes,
+    #eligibility,
+    #assistant,
+    #chatbot,
+    #saved
+),
+
+:is(
+    #home,
+    #categories,
+    #schemes,
+    #eligibility,
+    #assistant,
+    #chatbot,
+    #saved
+):target {
+
+    background-color: #F8FAFC;
+
+    background-image:
+
+        radial-gradient(
+            ellipse at 15% 20%,
+            var(--aurora-one) 0%,
+            transparent 55%
+        ),
+
+        radial-gradient(
+            ellipse at 85% 25%,
+            var(--aurora-two) 0%,
+            transparent 55%
+        ),
+
+        radial-gradient(
+            ellipse at 50% 90%,
+            var(--aurora-three) 0%,
+            transparent 55%
+        );
+
+    background-size:
+        180% 180%,
+        170% 170%,
+        150% 150%;
+
+    background-repeat: no-repeat;
+
+   animation:
+    jansetuAurora 8s ease-in-out infinite alternate;;
+}
+
+
+/* Smooth independent colour movement */
+
+@keyframes jansetuAurora {
+
+    0% {
+
+        background-position:
+            0% 0%,
+            100% 20%,
+            50% 100%;
+    }
+
+    25% {
+
+        background-position:
+            40% 30%,
+            70% 0%,
+            100% 60%;
+    }
+
+    50% {
+
+        background-position:
+            100% 70%,
+            0% 100%,
+            20% 0%;
+    }
+
+    75% {
+
+        background-position:
+            60% 100%,
+            40% 30%,
+            0% 80%;
+    }
+
+    100% {
+
+        background-position:
+            0% 20%,
+            100% 80%,
+            50% 0%;
+    }
+}
+
+
+/* Pause animation while using the chatbot */
+
+:is(#assistant, #chatbot):focus-within {
+
+    animation-play-state: paused;
+}
+
+
+/* Reduced motion accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+
+    :is(
+        #home,
+        #categories,
+        #schemes,
+        #eligibility,
+        #assistant,
+        #chatbot,
+        #saved
+    ),
+
+    :is(
+        #home,
+        #categories,
+        #schemes,
+        #eligibility,
+        #assistant,
+        #chatbot,
+        #saved
+    ):target {
+
+        animation: none;
+    }
+}
+
+/* DAY 7.4 - PREMIUM AI CHATBOT */
+
+.chat-box {
+
+    border: 1px solid #DCE9ED;
+
+    border-radius: 26px;
+
+    background: #FFFFFF;
+
+    box-shadow:
+        0 18px 60px rgba(16, 59, 80, 0.14);
+}
+
+/* Premium chatbot header */
+
+.chat-header {
+
+    background: linear-gradient(
+        120deg,
+        #DFF5EF,
+        #E8EFFF
+    );
+
+    border-radius: 25px 25px 0 0;
+
+    color: #103B50;
+}
+
+/* AI avatar */
+
+.chat-avatar {
+
+    background: linear-gradient(
+        135deg,
+        #0C826F,
+        #103B50
+    );
+
+    color: white;
+
+    box-shadow:
+        0 0 0 5px rgba(12, 130, 111, 0.12);
+
+    animation: jsAvatarEntrance 600ms ease-out;
+}
+
+@keyframes jsAvatarEntrance {
+
+    from {
+        scale: 0.85;
+        opacity: 0;
+    }
+
+    to {
+        scale: 1;
+        opacity: 1;
+    }
+}
+
+/* Conversation area */
+
+.chat-messages {
+
+    background: linear-gradient(
+        180deg,
+        #FFFFFF,
+        #F5F9FC
+    );
+
+    scrollbar-color: #B8D9D2 transparent;
+}
+
+/* Message animation */
+
+.message {
+
+    overflow-wrap: anywhere;
+
+    animation: jsMessageEntrance 300ms ease-out;
+}
+
+@keyframes jsMessageEntrance {
+
+    from {
+        opacity: 0;
+        translate: 0 10px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+/* AI response bubble */
+
+.bot-message {
+
+    background: #EAF3F5;
+
+    color: #103B50;
+
+    border-radius: 5px 18px 18px 18px;
+
+    line-height: 1.7;
+
+    box-shadow:
+        0 3px 10px rgba(16, 59, 80, 0.04);
+}
+
+.bot-message a {
+
+    color: #09665C;
+
+    text-decoration: underline;
+}
+
+/* User response bubble */
+
+.user-message {
+
+    background: linear-gradient(
+        135deg,
+        #09665C,
+        #125064
+    );
+
+    color: #FFFFFF;
+
+    border-radius: 18px 5px 18px 18px;
+
+    line-height: 1.6;
+}
+
+/* Premium input section */
+
+.chat-input-area {
+
+    background: #FFFFFF;
+
+    border-radius: 0 0 25px 25px;
+}
+
+.chat-input-area input {
+
+    border: 1px solid #D0E2E4;
+
+    border-radius: 16px;
+
+    transition:
+        border-color 250ms ease,
+        box-shadow 250ms ease;
+}
+
+.chat-input-area input:focus {
+
+    border-color: #0C826F;
+
+    box-shadow:
+        0 0 0 4px rgba(12, 130, 111, 0.10);
+}
+
+/* Interactive send and microphone buttons */
+
+.chat-input-area button {
+
+    border-radius: 14px;
+
+    transition:
+        scale 200ms ease,
+        box-shadow 200ms ease;
+}
+
+@media (hover: hover) {
+
+    .chat-input-area button:hover:not(:disabled) {
+
+        scale: 1.04;
+
+        box-shadow:
+            0 5px 15px rgba(16, 59, 80, 0.12);
+    }
+
+}
+
+.chat-input-area button:active:not(:disabled) {
+
+    scale: 0.96;
+}
+
+/* Reduced motion support */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .message,
+    .chat-avatar,
+    .chat-input-area button {
+
+        animation: none;
+        transition: none;
+        scale: 1;
+        translate: none;
+    }
+}
+
+/* AI TYPING INDICATOR */
+
+.js-loading::after {
+
+    content: "";
+
+    display: inline-block;
+
+    width: 26px;
+
+    height: 10px;
+
+    margin-left: 8px;
+
+    background:
+        radial-gradient(
+            circle,
+            #0C826F 2px,
+            transparent 3px
+        ) 0 center / 8px 8px repeat-x;
+
+    animation: jsTypingPulse 1s ease-in-out infinite alternate;
+}
+
+@keyframes jsTypingPulse {
+
+    from {
+        opacity: 0.3;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .js-loading::after {
+        animation: none;
+    }
+}
